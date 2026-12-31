@@ -7,7 +7,7 @@ Všechno je **jen tady**. V `/home/deck` už žádné skripty nejsou.
 | Co | Akce |
 |-----|------|
 | **Pozadí** (herní režim je v pořádku) | Zástupce „DeckTorrent (na pozadí)“ nebo `./transmission-daemon.sh` |
-| **Web na ploše** | Zástupce „DeckTorrent“ |
+| **Web na ploše** | Zástupce „DeckTorrent“ v menu nebo odkaz „DeckTorrent Web“ přímo na ploše |
 | **Web** | http://localhost:9091 (když démon běží) |
 | **Přetažení .torrent** | do `~/Torrents/` – chytí ho sám |
 | **Stahování** | `~/Downloads/` |
@@ -19,7 +19,9 @@ přepínání plocha ⇄ herní režim).
 ## Instalace
 
 Vše se nainstaluje jedním příkazem – `~/Documents/DeckTorrent/install.sh`. Níže je
-popsáno, co přesně dělá a jak to ručně opravit, když se něco rozjede.
+popsáno, co přesně dělá a jak to ručně opravit, když se něco rozjede. Instalátor
+zkontroluje i Decky Loader; bez něj je využitých jen ~15 % potenciálu aplikace,
+proto nabídne instalaci oficiálního loaderu (nebo spusťte s `--install-decky`).
 
 ## Po aktualizaci SteamOS
 

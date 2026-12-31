@@ -31,18 +31,24 @@ Heslo sudo se zeptá jednou – jen kvůli umístění pluginu do adresáře Dec
 (vlastní ho root) a spánkového hooku do `/etc`. Vše ostatní žije v domovském adresáři.
 Instalátor je idempotentní: opětovné spuštění opraví, co se rozjelo, a nic nerozbije.
 
+Instalátor také zkontroluje **Decky Loader**. Pokud chybí, důrazně upozorní, že bez
+něj je využitých jen **~15 % potenciálu aplikace** (chybí panel v herním režimu,
+průběh, ovládání A/Y/X i SkTorrent), a nabídne instalaci oficiálního Decky Loaderu
+(případně lze předat `--install-decky`). Bez Decky Loaderu se Transmission a zbytek
+nainstalují dál a plugin se jen přeskočí.
+
 <details>
 <summary>Co přesně dělá</summary>
 
 1. rozbalí Transmission 4.0.6 do `~/.local/opt/transmission` – mimo `/usr`, který SteamOS při každé aktualizaci přepíše;
 2. nastaví `settings.json`: RPC jen na localhost, sledovaný adresář, žádné seedování po stažení;
 3. spustí uživatelskou službu a zapne `linger`, aby stahování přežila přepínání režimů;
-4. nainstaluje zástupce s ikonou a zaregistruje se pro soubory `.torrent` a odkazy `magnet:`;
-5. sestaví a nainstaluje plugin Decky;
+4. nainstaluje zástupce s ikonou, vytvoří odkaz **DeckTorrent Web** na ploše a zaregistruje se pro soubory `.torrent` a odkazy `magnet:`;
+5. ověří Decky Loader (a nabídne jeho instalaci) a sestaví a nainstaluje plugin Decky;
 6. nainstaluje spánkový hook: pozastavení před spánkem, pokračování po probuzení;
 7. ověří, že RPC odpovídá.
 
-Přepínače: `--uninstall`, `--no-plugin`, `--no-sleep-hook`, `--force-binaries`.
+Přepínače: `--uninstall`, `--no-plugin`, `--no-sleep-hook`, `--force-binaries`, `--install-decky`.
 Adresáře lze změnit proměnnými: `DECKTORRENT_DOWNLOADS=/run/media/mmcblk0p1/games ./install.sh`.
 
 </details>
@@ -55,7 +61,7 @@ Adresáře lze změnit proměnnými: `DECKTORRENT_DOWNLOADS=/run/media/mmcblk0p1
 |---|---|
 | **Herní režim** | „⋯“ → Decky → **DeckTorrent**. **A** – pozastavit/pokračovat, **Y** – vybrat / změnit soubory, **X** – menu: zkontrolovat soubory, najít zdroje, smazat |
 | **Rychlostní režim** | kliknutím na nadpis **DeckTorrent** (nebo **A** na fokusovaném nadpisu) přepnete mezi rychlými a pomalými limity; v pomalém režimu je nadpis červený |
-| **Plocha** | zástupce **DeckTorrent** – webové rozhraní démona na `localhost:9091` |
+| **Plocha** | zástupce **DeckTorrent** v menu a odkaz **DeckTorrent Web** přímo na ploše – webové rozhraní démona na `localhost:9091` |
 | **Odkaz magnet** | po otevření jde rovnou do démona, neobjeví se žádné okno |
 | **Soubor .torrent** | dvojklik, nebo ho vložte do `~/Torrents` |
 | **Stahování** | `~/Downloads` |

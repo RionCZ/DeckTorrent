@@ -24,6 +24,9 @@ DOWNLOADS="${DECKTORRENT_DOWNLOADS:-$HOME/Downloads}"
 WATCH="${DECKTORRENT_WATCH:-$HOME/Torrents}"
 MIRROR=https://steamdeck-packages.steamos.cloud/archlinux-mirror/extra-3.8/os/x86_64
 PKGS=(transmission-cli-4.0.6-10 libnatpmp-20230423-3 miniupnpc-2.3.3-1 libb64-1.2.1-5)
+DECKY_URL=https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh
+DESKTOPDIR="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+[ -n "$DESKTOPDIR" ] || DESKTOPDIR="$HOME/Desktop"
 
 G='\033[32m'; R='\033[31m'; Y='\033[33m'; B='\033[36m'; D='\033[2m'; N='\033[0m'
 step()  { echo -e "\n${B}▸ $*${N}"; }
@@ -36,6 +39,7 @@ SUDO_OK=0
 DO_PLUGIN=1
 DO_HOOK=1
 FORCE_BIN=0
+INSTALL_DECKY=0
 MODE=install
 
 while [ $# -gt 0 ]; do
@@ -44,9 +48,10 @@ while [ $# -gt 0 ]; do
         --no-plugin)      DO_PLUGIN=0 ;;
         --no-sleep-hook)  DO_HOOK=0 ;;
         --force-binaries) FORCE_BIN=1 ;;
+        --install-decky)  INSTALL_DECKY=1 ;;
         -h|--help)
             sed -n '2,10p' "$0" | sed 's/^# \?//'
-            echo "Přepínače: --uninstall --no-plugin --no-sleep-hook --force-binaries"
+            echo "Přepínače: --uninstall --no-plugin --no-sleep-hook --force-binaries --install-decky"
             exit 0 ;;
         *) die "neznámý přepínač: $1 (viz --help)" ;;
     esac
@@ -74,6 +79,34 @@ need_sudo() {
 cleanup() { [ -n "${SUDO_KEEPALIVE:-}" ] && kill "$SUDO_KEEPALIVE" 2>/dev/null; }
 trap cleanup EXIT
 
+decky_present() {
+    [ -d /home/deck/homebrew ] || return 1
+    [ -e /home/deck/homebrew/services/PluginLoader ] && return 0
+    [ -e /etc/systemd/system/plugin_loader.service ] && return 0
+    systemctl cat plugin_loader >/dev/null 2>&1
+}
+
+install_decky_loader() {
+    echo -e "  ${D}stahuji oficiální instalátor Decky Loaderu…${N}"
+    local script
+    script=$(mktemp) || { warn "nepodařilo se vytvořit dočasný soubor"; return 1; }
+    if ! curl -fsSL --retry 2 -o "$script" "$DECKY_URL"; then
+        rm -f "$script"
+        warn "nepodařilo se stáhnout instalátor Decky Loaderu – zkontrolujte internet"
+        return 1
+    fi
+    if ! need_sudo; then
+        rm -f "$script"
+        warn "bez sudo nelze Decky Loader nainstalovat"
+        return 1
+    fi
+    echo -e "  ${D}spouštím oficiální instalátor Decky Loaderu…${N}"
+    sh "$script"
+    local rc=$?
+    rm -f "$script"
+    return $rc
+}
+
 # ─── Odinstalace ─────────────────────────────────────────────────────────────
 
 if [ "$MODE" = uninstall ]; then
@@ -82,9 +115,10 @@ if [ "$MODE" = uninstall ]; then
 
     step "Odstraňuji zástupce a obsluhu odkazů"
     rm -f "$APPS"/decktorrent-*.desktop "$APPS"/transmission-daemon-add.desktop \
-          "$APPS"/transmission-daemon.desktop "$APPS"/transmission-gui.desktop
+          "$APPS"/transmission-daemon.desktop "$APPS"/transmission-gui.desktop \
+          "$DESKTOPDIR"/DeckTorrent-Web.desktop "$HOME/Desktop/DeckTorrent-Web.desktop"
     update-desktop-database "$APPS" 2>/dev/null
-    ok "zástupci odstraněni"
+    ok "zástupci a odkaz na ploše odstraněni"
 
     step "Odstraňuji plugin Decky"
     if need_sudo; then
@@ -120,7 +154,32 @@ for tool in curl bsdtar python3 systemctl; do
     command -v "$tool" >/dev/null || die "chybí příkaz $tool – bez něj instalace není možná"
 done
 ok "potřebné nástroje jsou na místě"
-[ -d /home/deck/homebrew ] || { warn "Decky Loader nenalezen – plugin není kam nainstalovat"; DO_PLUGIN=0; }
+if [ "$DO_PLUGIN" = 0 ]; then
+    skip "kontrola Decky Loaderu přeskočena (--no-plugin)"
+elif decky_present; then
+    ok "Decky Loader nalezen"
+else
+    DO_PLUGIN=0
+    warn "Decky Loader není nainstalovaný – bez něj je využitých jen ~15 % potenciálu aplikace!"
+    echo -e "       ${D}Chybí panel v herním režimu, průběh stahování, ovládání A/Y/X i SkTorrent.${N}"
+    if [ "$INSTALL_DECKY" = 0 ] && [ -t 0 ]; then
+        read -r -p "  Nainstalovat oficiální Decky Loader nyní? [y/N] " DECKY_ANSWER || true
+        case "${DECKY_ANSWER:-}" in
+            y|Y|yes|YES|ano|ANO|a|A) INSTALL_DECKY=1 ;;
+        esac
+    fi
+    if [ "$INSTALL_DECKY" = 1 ]; then
+        step "Instalace Decky Loaderu"
+        if install_decky_loader && decky_present; then
+            ok "Decky Loader nainstalován"
+            DO_PLUGIN=1
+        else
+            warn "Decky Loader se nepodařilo nainstalovat/ověřit – plugin se nenainstaluje, po jeho instalaci spusťte install.sh znovu"
+        fi
+    else
+        warn "plugin se nenainstaluje – po instalaci Decky Loaderu spusťte install.sh znovu (nebo použijte --install-decky)"
+    fi
+fi
 
 step "2/9  Transmission 4.0.6 v domovském adresáři"
 if [ "$FORCE_BIN" = 0 ] && [ -x "$PFX/bin/transmission-daemon" ]; then
@@ -251,8 +310,9 @@ mkdir -p "$APPS" "$ICONDIR"
 cp "$REPO/assets/decktorrent.svg" "$ICONDIR/decktorrent.svg" 2>/dev/null && ok "ikona nainstalována"
 rm -f "$APPS/transmission-daemon.desktop" "$APPS/transmission-gui.desktop" "$APPS/transmission-daemon-add.desktop"
 
-make_desktop() {  # název_souboru  název  popis  příkaz  skrytý
-    cat > "$APPS/$1" <<DESKTOP
+make_desktop_at() {  # cesta  název  popis  příkaz  skrytý
+    mkdir -p "$(dirname "$1")"
+    cat > "$1" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=$2
@@ -262,7 +322,12 @@ Icon=decktorrent
 Terminal=false
 Categories=Network;FileTransfer;
 DESKTOP
-    [ -n "${5:-}" ] && printf '%s\n' "$5" >> "$APPS/$1"
+    [ -n "${5:-}" ] && printf '%s\n' "$5" >> "$1"
+    return 0
+}
+
+make_desktop() {  # název_souboru  název  popis  příkaz  skrytý
+    make_desktop_at "$APPS/$1" "$2" "$3" "$4" "${5:-}"
 }
 
 make_desktop decktorrent-gui.desktop "DeckTorrent" \
@@ -277,11 +342,20 @@ make_desktop decktorrent-add.desktop "DeckTorrent (přidat torrent)" \
     "NoDisplay=true
 MimeType=application/x-bittorrent;x-scheme-handler/magnet;"
 
+# Přímý odkaz na webové rozhraní na ploše (KDE/SteamOS).
+make_desktop_at "$DESKTOPDIR/DeckTorrent-Web.desktop" "DeckTorrent Web" \
+    "Webové rozhraní DeckTorrent (http://localhost:9091)" \
+    "$REPO/scripts/transmission-gui.sh"
+chmod +x "$DESKTOPDIR/DeckTorrent-Web.desktop"
+if command -v gio >/dev/null 2>&1; then
+    gio set "$DESKTOPDIR/DeckTorrent-Web.desktop" metadata::trusted true 2>/dev/null || true
+fi
+
 chmod +x "$REPO"/scripts/*.sh
 update-desktop-database "$APPS" 2>/dev/null
 xdg-mime default decktorrent-add.desktop application/x-bittorrent 2>/dev/null
 xdg-mime default decktorrent-add.desktop x-scheme-handler/magnet 2>/dev/null
-ok "zástupci v menu, magnet odkazy míří přímo do démona"
+ok "zástupci v menu a na ploše ($DESKTOPDIR/DeckTorrent-Web.desktop), magnet odkazy míří přímo do démona"
 
 step "7/9  Plugin Decky"
 if [ "$DO_PLUGIN" = 0 ]; then

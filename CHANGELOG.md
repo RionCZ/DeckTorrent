@@ -6,6 +6,11 @@ Verze: [SemVer](https://semver.org/lang/cs/)
 ## [Nevydáno]
 
 ### Přidáno
+- Instalátor důrazně upozorní, že bez Decky Loaderu je využitých jen ~15 %
+  potenciálu aplikace, ověří skutečnou přítomnost `plugin_loaderu` a nabídne
+  instalaci oficiálního Decky Loaderu (přepínač `--install-decky`).
+- Instalátor vytvoří na ploše odkaz **DeckTorrent Web** pro otevření webového
+  rozhraní; odinstalace ho uklidí.
 - Barevné varování na kartě torrentu, který seeduje více než 24 hodin skutečného
   času bez toho, aby z něj někdo stahoval. Počítá se jen doba aktivního seedování
   (status 6) bez uploadu; vypnutí/spánek, pauza ani stahování z torrentu se do
