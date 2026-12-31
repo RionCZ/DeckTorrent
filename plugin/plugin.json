@@ -1,0 +1,15 @@
+{
+  "name": "DeckTorrent",
+  "author": "RionCZ",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": [
+      "Utility",
+      "Downloads",
+      "Torrent"
+    ],
+    "description": "Stahování torrentů na Steam Decku: velká čísla průběhu, zbývající čas, pozastavení a mazání – přímo v herním režimu. Pod kapotou démon Transmission, který stahuje dál, i když hrajete.",
+    "image": ""
+  }
+}
