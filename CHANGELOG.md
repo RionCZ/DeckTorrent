@@ -6,6 +6,11 @@ Verze: [SemVer](https://semver.org/lang/cs/)
 ## [Nevydáno]
 
 ### Přidáno
+- Pojistka proti startu Transmissionu před sítí: uživatelský unit před spuštěním
+  démona počká až 45 s na výchozí trasu a funkční DNS (`decktorrent-wait-online`).
+  Bez toho mohl démon po bootu naběhnout před Wi-Fi a držet si rozbitý resolver,
+  takže všechny trackery hlásily „Could not connect to tracker“ až do ručního
+  restartu. Spánkový hook navíc démona po probuzení restartuje a pak obnoví torrenty.
 - Instalátor důrazně upozorní, že bez Decky Loaderu je využitých jen ~15 %
   potenciálu aplikace, ověří skutečnou přítomnost `plugin_loaderu` a nabídne
   instalaci oficiálního Decky Loaderu (přepínač `--install-decky`).

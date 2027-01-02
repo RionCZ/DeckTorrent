@@ -264,6 +264,23 @@ PY
 
 step "5/9  Služba na pozadí"
 mkdir -p "$(dirname "$UNIT")"
+WAITBIN="$HOME/.local/bin/decktorrent-wait-online"
+cat > "$WAITBIN" <<'WAITFILE'
+#!/bin/sh
+# Počká na výchozí trasu a funkční DNS (nejvýš 45 s), aby Transmission
+# nezačal dřív než Wi-Fi a nezůstal se starým/rozbitým resolverem.
+i=0
+while [ "$i" -lt 45 ]; do
+    if /usr/bin/ip route show default 2>/dev/null | grep -q . \
+        && /usr/bin/getent hosts sktorrent.eu >/dev/null 2>&1; then
+        exit 0
+    fi
+    i=$((i + 1))
+    sleep 1
+done
+exit 0
+WAITFILE
+chmod +x "$WAITBIN"
 cat > "$UNIT" <<UNITFILE
 [Unit]
 Description=Transmission BitTorrent Daemon (DeckTorrent)
@@ -278,6 +295,9 @@ StartLimitBurst=3
 Type=simple
 Environment=LD_LIBRARY_PATH=%h/.local/opt/transmission/lib
 Environment=TRANSMISSION_WEB_HOME=%h/.local/opt/transmission/share/transmission/public_html
+# Uživatelský network-online.target nečeká na Wi-Fi. Bez pojistky mohl démon
+# naběhnout před sítí a držet si rozbitý resolver až do ručního restartu.
+ExecStartPre=-%h/.local/bin/decktorrent-wait-online
 ExecStart=%h/.local/opt/transmission/bin/transmission-daemon --foreground --config-dir %h/.config/transmission-daemon
 Restart=on-failure
 RestartSec=10

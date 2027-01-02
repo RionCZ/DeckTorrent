@@ -64,7 +64,9 @@ systemctl --user restart transmission-daemon
 
 ## Spánek Decku
 
-Dokud démon běží, spánek může zlobit. Volitelně nainstalujte hook:
+Dokud démon běží, spánek může zlobit. Volitelně nainstalujte hook (po probuzení
+démona restartuje, aby se obnovily trackery a resolver; torrenty před spánkem
+pozastaví a po probuzení zase spustí):
 
 ```bash
 sudo install -m 755 ~/Documents/DeckTorrent/scripts/transmission-sleep-hook.sh \
@@ -76,7 +78,11 @@ sudo install -m 755 ~/Documents/DeckTorrent/scripts/transmission-sleep-hook.sh \
 - **Potřebná:** `systemctl --user status transmission-daemon`
 - **Nepotřebná:** starý systémový `transmission.service` (měl by být odstraněný)
 
-Unit: `~/.config/systemd/user/transmission-daemon.service`. Je v něm
+Unit: `~/.config/systemd/user/transmission-daemon.service`. Před spuštěním démona
+čeká `ExecStartPre` (skript `~/.local/bin/decktorrent-wait-online`) až 45 s na
+výchozí trasu a funkční DNS – uživatelský `network-online.target` totiž nečeká
+na Wi-Fi a Transmission spuštěný před sítí si pak drží rozbitý resolver (trackery
+hlásí „Could not connect to tracker“ až do restartu). Je v něm také
 `StartLimitBurst=3` / `StartLimitIntervalSec=300` – pokud démon přesto nenaběhne,
 systemd to po 3 pokusech vzdá místo nekonečného cyklu. Ověření, že nezamrzl:
 

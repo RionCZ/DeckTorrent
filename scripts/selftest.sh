@@ -17,6 +17,14 @@ else
     bad "služba neběží → systemctl --user start transmission-daemon"
 fi
 
+UNIT=/home/deck/.config/systemd/user/transmission-daemon.service
+WAITBIN=/home/deck/.local/bin/decktorrent-wait-online
+if grep -q 'decktorrent-wait-online' "$UNIT" 2>/dev/null && [ -x "$WAITBIN" ]; then
+    ok "startovní pojistka sítě je v unitu a čeká na trasu + DNS"
+else
+    warn "chybí startovní pojistka sítě – spusťte znovu install.sh"
+fi
+
 if "$RC" -l >/dev/null 2>&1; then
     ok "RPC odpovídá na localhost:9091"
     LINES=$("$RC" -l 2>/dev/null | wc -l)
