@@ -41,12 +41,13 @@ nainstalují dál a plugin se jen přeskočí.
 <summary>Co přesně dělá</summary>
 
 1. rozbalí Transmission 4.0.6 do `~/.local/opt/transmission` – mimo `/usr`, který SteamOS při každé aktualizaci přepíše;
-2. nastaví `settings.json`: RPC jen na localhost, sledovaný adresář, žádné seedování po stažení;
-3. spustí uživatelskou službu a zapne `linger`, aby stahování přežila přepínání režimů; služba před startem počká až 45 s na výchozí trasu a DNS, aby Transmission nezačal před Wi-Fi s rozbitým resolverem;
-4. nainstaluje zástupce s ikonou, vytvoří odkaz **DeckTorrent Web** na ploše a zaregistruje se pro soubory `.torrent` a odkazy `magnet:`;
-5. ověří Decky Loader (a nabídne jeho instalaci) a sestaví a nainstaluje plugin Decky;
-6. nainstaluje spánkový hook: pozastavení před spánkem, restart démona a pokračování po probuzení;
-7. ověří, že RPC odpovídá.
+2. nainstaluje české webové rozhraní z `webui/public_html` (vlastní limity rychlosti a pomalý profil);
+3. nastaví `settings.json`: RPC jen na localhost, sledovaný adresář, žádné seedování po stažení;
+4. spustí uživatelskou službu a zapne `linger`, aby stahování přežila přepínání režimů; služba před startem počká až 45 s na výchozí trasu a DNS, aby Transmission nezačal před Wi-Fi s rozbitým resolverem;
+5. nainstaluje zástupce s ikonou, vytvoří odkaz **DeckTorrent Web** na ploše a zaregistruje se pro soubory `.torrent` a odkazy `magnet:`;
+6. ověří Decky Loader (a nabídne jeho instalaci) a sestaví a nainstaluje plugin Decky;
+7. nainstaluje spánkový hook: pozastavení před spánkem, restart démona a pokračování po probuzení;
+8. ověří, že RPC odpovídá.
 
 Přepínače: `--uninstall`, `--no-plugin`, `--no-sleep-hook`, `--force-binaries`, `--install-decky`.
 Adresáře lze změnit proměnnými: `DECKTORRENT_DOWNLOADS=/run/media/mmcblk0p1/games ./install.sh`.
@@ -61,7 +62,7 @@ Adresáře lze změnit proměnnými: `DECKTORRENT_DOWNLOADS=/run/media/mmcblk0p1
 |---|---|
 | **Herní režim** | „⋯“ → Decky → **DeckTorrent**. **A** – pozastavit/pokračovat, **Y** – vybrat / změnit soubory, **X** – menu: zkontrolovat soubory, najít zdroje, smazat |
 | **Rychlostní režim** | kliknutím na nadpis **DeckTorrent** (nebo **A** na fokusovaném nadpisu) přepnete mezi rychlými a pomalými limity; v pomalém režimu je nadpis červený |
-| **Plocha** | zástupce **DeckTorrent** v menu a odkaz **DeckTorrent Web** přímo na ploše – webové rozhraní démona na `localhost:9091` |
+| **Plocha** | zástupce **DeckTorrent** v menu a odkaz **DeckTorrent Web** přímo na ploše – české webové rozhraní démona na `localhost:9091`; v nabídce **⋮ → Rychlostní limity** nastavíte vlastní rychlost i pomalý profil |
 | **Odkaz magnet** | po otevření jde rovnou do démona, neobjeví se žádné okno |
 | **Soubor .torrent** | dvojklik, nebo ho vložte do `~/Torrents` |
 | **Stahování** | `~/Downloads` |
@@ -72,13 +73,18 @@ Plugin se automaticky přepíná mezi češtinou, ruštinou a angličtinou podle
 
 ### Rychlostní režim (rychlý / pomalý)
 
-Transmission má v webovém rozhraní v **Předvolby → Rychlost** dvě sady limitů:
-běžné limity stahování/odesílání (rychlý režim) a alternativní limity (pomalý
-režim, v Transmission označované jako želva). V DeckTorrentu mezi nimi přepínáte
-kliknutím na nadpis **DeckTorrent** v hlavičce panelu (na gamepadu **A** na
-fokusovaném nadpisu). Bílý nadpis = rychlý režim, červený nadpis = pomalý režim.
-Volba se ukládá přímo v Transmissionu, takže vydrží i zavření panelu nebo
-restart démona a projeví se i v jeho webovém rozhraní.
+Webové rozhraní má dvě sady limitů: běžné limity stahování/odesílání (rychlý
+režim) a alternativní limity (pomalý režim, v Transmission označované jako
+želva). V českém webovém rozhraní otevřete **⋮ → Rychlostní limity**: do pole
+**Stahování (kB/s)** nebo **Odesílání (kB/s)** napište libovolnou vlastní hodnotu
+(našeptávač nabídne i předvolby, prázdné pole nebo 0 = bez limitu) a hned pod tím
+je **Pomalý profil** – zaškrtnutím přepnete na pomalý profil a vedle nastavíte
+jeho limity stahování a odesílání. Stejné hodnoty najdete i v **Předvolby →
+Rychlost**. V panelu DeckTorrentu mezi rychlým a pomalým profilem přepínáte
+kliknutím na nadpis **DeckTorrent** v hlavičce (na gamepadu **A** na fokusovaném
+nadpisu). Bílý nadpis = rychlý režim, červený nadpis = pomalý režim. Volba se
+ukládá přímo v Transmissionu, takže vydrží i zavření panelu nebo restart démona
+a projeví se i ve webovém rozhraní.
 
 ### SkTorrent přímo v panelu
 
@@ -161,6 +167,7 @@ zavřený.
 |---|---|
 | `install.sh` | instalace a odinstalace jedním příkazem |
 | `plugin/` | plugin Decky: `@decky/api` + `@decky/ui`, build přes rollup, lokalizace cs/en/ru, SkTorrent klient |
+| `webui/` | české webové rozhraní Transmission 4.0.6: hotový build v `public_html/`, zdrojový patch v `patches/` |
 | `scripts/torrent-add.sh` | obsluha `.torrent` a `magnet:` – přidává přímo do démona |
 | `scripts/transmission-daemon.sh` | spuštění démona na pozadí |
 | `scripts/transmission-gui.sh` | otevření webového rozhraní démona |

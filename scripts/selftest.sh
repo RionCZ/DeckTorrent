@@ -33,6 +33,15 @@ else
     bad "RPC neodpovídá"
 fi
 
+WEBUI=/home/deck/.local/opt/transmission/share/transmission/public_html
+if [ -f "$WEBUI/index.html" ] && grep -q 'lang="cs"' "$WEBUI/index.html" \
+    && grep -q 'speed-down-input' "$WEBUI/transmission-app.js" \
+    && grep -q 'alt-speed-down-input' "$WEBUI/transmission-app.js"; then
+    ok "české webové rozhraní s vlastními limity a pomalým profilem je nainstalované"
+else
+    warn "české webové rozhraní chybí nebo je staré – spusťte znovu install.sh"
+fi
+
 echo
 echo "=== 2. Neseeduje po stažení ==="
 CFG=/home/deck/.config/transmission-daemon/settings.json

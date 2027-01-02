@@ -34,7 +34,7 @@ Teď je transmission 4.0.6 rozbalený v `~/.local/opt/transmission/` (5,4 MB):
 ```
 ~/.local/opt/transmission/bin/     transmission-daemon, -remote, -create, -show, -edit, -cli
 ~/.local/opt/transmission/lib/     libb64.so.0, libminiupnpc.so.21, libnatpmp.so.1
-~/.local/opt/transmission/share/   webové rozhraní (public_html)
+~/.local/opt/transmission/share/   webové rozhraní (public_html – české UI z webui/)
 ```
 
 `$HOME` aktualizace nechává být, takže tohle přežije updaty. Tři knihovny leží
@@ -127,14 +127,17 @@ Vyhledávání funguje i anonymně, stahování bez přihlášení vrátí chybu
 
 ### Rychlostní režim (rychlý / pomalý)
 
-V Transmission webovém rozhraní nastavte v **Předvolby → Rychlost** běžné limity
-stahování a odesílání (rychlý režim) a alternativní limity (pomalý režim, želva).
-V panelu DeckTorrentu pak stačí kliknout na nadpis **DeckTorrent** v hlavičce
-(na gamepadu stisknout **A**, když je nadpis fokusovaný) – přepne se
-`alt-speed-enabled`, takže se použijí buď běžné, nebo alternativní limity.
-Pomalý režim poznáte podle červeného nadpisu, rychlý má nadpis bílý. Stav drží
-Transmission, takže zůstane zachovaný i po zavření panelu a projeví se i ve
-webovém rozhraní.
+V českém webovém rozhraní otevřete **⋮ → Rychlostní limity**. Do polí
+**Stahování (kB/s)** a **Odesílání (kB/s)** napište vlastní hodnotu (našeptávač
+nabízí i předvolby; prázdné pole nebo 0 znamená bez limitu). Hned pod nimi je
+**Pomalý profil**: zaškrtnutím přepnete `alt-speed-enabled` a vedlejšími poli
+nastavíte jeho limity stahování a odesílání. Stejné hodnoty lze změnit i v
+**Předvolby → Rychlost**. V panelu DeckTorrentu pak stačí kliknout na nadpis
+**DeckTorrent** v hlavičce (na gamepadu stisknout **A**, když je nadpis
+fokusovaný) – přepne se `alt-speed-enabled`, takže se použijí buď běžné, nebo
+alternativní limity. Pomalý režim poznáte podle červeného nadpisu, rychlý má
+nadpis bílý. Stav drží Transmission, takže zůstane zachovaný i po zavření panelu
+a projeví se i ve webovém rozhraní.
 
 ### Ochrana proti zaplnění disku
 

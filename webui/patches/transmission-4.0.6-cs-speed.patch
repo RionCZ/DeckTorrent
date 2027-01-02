@@ -1,0 +1,2465 @@
+diff -ruN trans-orig/transmission-4.0.6/web/src/about-dialog.js transmission-4.0.6/web/src/about-dialog.js
+--- a/web/src/about-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/about-dialog.js	2027-01-02 15:01:36.010540850 +0100
+@@ -27,9 +27,9 @@
+ 
+   static _create(version_info) {
+     const elements = createDialogContainer('about-dialog');
+-    elements.root.setAttribute('aria-label', 'About transmission');
++    elements.root.setAttribute('aria-label', 'O aplikaci Transmission');
+     elements.heading.textContent = 'Transmission';
+-    elements.dismiss.textContent = 'Close';
++    elements.dismiss.textContent = 'Zavřít';
+ 
+     let e = document.createElement('div');
+     e.classList.add('about-dialog-version-number');
+@@ -42,7 +42,7 @@
+     elements.heading.append(e);
+ 
+     e = document.createElement('div');
+-    e.textContent = 'A fast and easy bitTorrent client';
++    e.textContent = 'Rychlý a snadný BitTorrent klient';
+     elements.workarea.append(e);
+     e = document.createElement('div');
+     e.textContent = 'Copyright © The Transmission Project';
+diff -ruN trans-orig/transmission-4.0.6/web/src/action-manager.js transmission-4.0.6/web/src/action-manager.js
+--- a/web/src/action-manager.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/action-manager.js	2027-01-02 15:01:36.010447680 +0100
+@@ -10,81 +10,81 @@
+       'deselect-all': {
+         enabled: false,
+         shortcut: 'Control+D',
+-        text: 'Deselect all',
++        text: 'Zrušit výběr',
+       },
+-      'move-bottom': { enabled: false, text: 'Move to the back of the queue' },
+-      'move-down': { enabled: false, text: 'Move down in the queue' },
+-      'move-top': { enabled: false, text: 'Move to the front of the queue' },
+-      'move-up': { enabled: false, text: 'Move up in the queue' },
++      'move-bottom': { enabled: false, text: 'Přesunout na konec fronty' },
++      'move-down': { enabled: false, text: 'Posunout níž ve frontě' },
++      'move-top': { enabled: false, text: 'Přesunout na začátek fronty' },
++      'move-up': { enabled: false, text: 'Posunout výš ve frontě' },
+       'open-torrent': {
+         enabled: true,
+         shortcut: 'Control+O',
+-        text: 'Open torrent…',
++        text: 'Otevřít torrent…',
+       },
+-      'pause-all-torrents': { enabled: false, text: 'Pause all' },
++      'pause-all-torrents': { enabled: false, text: 'Pozastavit vše' },
+       'pause-selected-torrents': {
+         enabled: false,
+         shortcut: 'Control+U',
+-        text: 'Pause',
++        text: 'Pozastavit',
+       },
+       'reannounce-selected-torrents': {
+         enabled: false,
+-        text: 'Ask tracker for more peers',
++        text: 'Požádat tracker o další peery',
+       },
+-      'remove-selected-torrents': { enabled: false, text: 'Remove from list…' },
++      'remove-selected-torrents': { enabled: false, text: 'Odstranit ze seznamu…' },
+       'resume-selected-torrents': {
+         enabled: false,
+         shortcut: 'Control+R',
+-        text: 'Resume',
++        text: 'Pokračovat',
+       },
+-      'resume-selected-torrents-now': { enabled: false, text: 'Resume now' },
++      'resume-selected-torrents-now': { enabled: false, text: 'Pokračovat hned' },
+       'select-all': {
+         enabled: false,
+         shortcut: 'Control+A',
+-        text: 'Select all',
++        text: 'Vybrat vše',
+       },
+-      'show-about-dialog': { enabled: true, text: 'About' },
++      'show-about-dialog': { enabled: true, text: 'O aplikaci' },
+       'show-inspector': {
+         enabled: false,
+         shortcut: 'Control+I',
+-        text: 'Torrent Inspector',
++        text: 'Inspektor torrentu',
+       },
+       'show-labels-dialog': {
+         enabled: false,
+-        text: 'Edit Labels…',
++        text: 'Upravit štítky…',
+       },
+       'show-move-dialog': {
+         enabled: false,
+         shortcut: 'Control+L',
+-        text: 'Set location…',
++        text: 'Nastavit umístění…',
+       },
+-      'show-overflow-menu': { enabled: true, text: 'More options…' },
++      'show-overflow-menu': { enabled: true, text: 'Další možnosti…' },
+       'show-preferences-dialog': {
+         enabled: true,
+         shortcut: 'Control+P',
+-        text: 'Edit preferences',
++        text: 'Předvolby',
+       },
+       'show-rename-dialog': {
+         enabled: false,
+         shortcut: 'Control+N',
+-        text: 'Rename…',
++        text: 'Přejmenovat…',
+       },
+-      'show-shortcuts-dialog': { enabled: true, text: 'Keyboard shortcuts' },
++      'show-shortcuts-dialog': { enabled: true, text: 'Klávesové zkratky' },
+       'show-statistics-dialog': {
+         enabled: true,
+         shortcut: 'Control+S',
+-        text: 'Statistics',
++        text: 'Statistiky',
+       },
+-      'start-all-torrents': { enabled: false, text: 'Start all' },
+-      'toggle-compact-rows': { enabled: true, text: 'Compact rows' },
++      'start-all-torrents': { enabled: false, text: 'Spustit vše' },
++      'toggle-compact-rows': { enabled: true, text: 'Kompaktní řádky' },
+       'trash-selected-torrents': {
+         enabled: false,
+-        text: 'Trash data and remove from list…',
++        text: 'Smazat data a odstranit ze seznamu…',
+       },
+       'verify-selected-torrents': {
+         enabled: false,
+         shortcut: 'Control+Shift+V',
+-        text: 'Verify local data',
++        text: 'Ověřit místní data',
+       },
+     });
+   }
+diff -ruN trans-orig/transmission-4.0.6/web/src/file-row.js transmission-4.0.6/web/src/file-row.js
+--- a/web/src/file-row.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/file-row.js	2027-01-02 15:01:36.010653064 +0100
+@@ -32,9 +32,9 @@
+     const { size, have } = this.fields;
+     const pct = 100 * (size ? have / size : 1);
+     const fmt = Formatter;
+-    const c = `${fmt.size(have)} of ${fmt.size(size)} (${fmt.percentString(
++    const c = `${fmt.size(have)} z ${fmt.size(size)} (${fmt.percentString(
+       pct
+-    )}%)`;
++    )} %)`;
+     setTextContent(this.elements.progress, c);
+   }
+ 
+@@ -109,7 +109,7 @@
+     const check_id = makeUUID();
+     e.type = 'checkbox';
+     e.className = 'file-wanted-control';
+-    e.title = 'Download file';
++    e.title = 'Stáhnout soubor';
+     e.id = check_id;
+     e.addEventListener('change', (event_) =>
+       this.fireWantedChanged(event_.target.checked)
+@@ -139,7 +139,7 @@
+     e.type = 'radio';
+     e.value = '-1';
+     e.className = 'low';
+-    e.title = 'Low Priority';
++    e.title = 'Nízká priorita';
+     e.addEventListener('click', priority_click_listener);
+     this.elements.priority_low_button = e;
+     box.append(e);
+@@ -148,7 +148,7 @@
+     e.type = 'radio';
+     e.value = '0';
+     e.className = 'normal';
+-    e.title = 'Normal Priority';
++    e.title = 'Normální priorita';
+     e.addEventListener('click', priority_click_listener);
+     this.elements.priority_normal_button = e;
+     box.append(e);
+@@ -156,7 +156,7 @@
+     e = document.createElement('input');
+     e.type = 'radio';
+     e.value = '1';
+-    e.title = 'High Priority';
++    e.title = 'Vysoká priorita';
+     e.className = 'high';
+     e.addEventListener('click', priority_click_listener);
+     this.elements.priority_high_button = e;
+diff -ruN trans-orig/transmission-4.0.6/web/src/formatter.js transmission-4.0.6/web/src/formatter.js
+--- a/web/src/formatter.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/formatter.js	2027-01-02 15:01:38.635834928 +0100
+@@ -3,8 +3,8 @@
+    or any future license endorsed by Mnemosyne LLC.
+    License text can be found in the licenses/ folder. */
+ 
+-const plural_rules = new Intl.PluralRules();
+-const current_locale = plural_rules.resolvedOptions().locale;
++const current_locale = 'cs-CZ';
++const plural_rules = new Intl.PluralRules(current_locale);
+ const number_format = new Intl.NumberFormat(current_locale);
+ 
+ const kilo = 1000;
+@@ -56,22 +56,35 @@
+   /** Round a string of a number to a specified number of decimal places */
+   _toTruncFixed(number, places) {
+     const returnValue = Math.floor(number * 10 ** places) / 10 ** places;
+-    return returnValue.toFixed(places);
++    return returnValue.toLocaleString(current_locale, {
++      maximumFractionDigits: places,
++      minimumFractionDigits: places,
++    });
+   },
+ 
+-  countString(msgid, msgid_plural, n) {
+-    return `${this.number(n)} ${this.ngettext(msgid, msgid_plural, n)}`;
++  _plural(n, one, few, many) {
++    const category = plural_rules.select(n);
++    if (category === 'one') {
++      return one;
++    }
++    if (category === 'few') {
++      return few;
++    }
++    return many;
+   },
+ 
+-  // Formats a memory size into a human-readable string
+-  // @param {Number} bytes the filesize in bytes
+-  // @return {String} human-readable string
++  /** Czech plural: countString(5, 'den', 'dny', 'dní') -> '5 dní' */
++  countString(n, one, few, many) {
++    return `${this.number(n)} ${this._plural(n, one, few, many)}`;
++  },
++
++  /** Formats a memory size into a human-readable string */
+   mem(bytes) {
+     if (bytes < 0) {
+-      return 'Unknown';
++      return 'Neznámé';
+     }
+     if (bytes === 0) {
+-      return 'None';
++      return '0 B';
+     }
+ 
+     let size = bytes;
+@@ -85,10 +98,6 @@
+     return 'E2BIG';
+   },
+ 
+-  ngettext(msgid, msgid_plural, n) {
+-    return plural_rules.select(n) === 'one' ? msgid : msgid_plural;
+-  },
+-
+   number(number) {
+     return number_format.format(number);
+   },
+@@ -99,12 +108,12 @@
+     return this._toTruncFixed(x, decimal_places);
+   },
+ 
+-  /*
+-   *   Format a ratio to a string
++  /**
++   * Format a ratio to a string
+    */
+   ratioString(x) {
+     if (x === -1) {
+-      return 'None';
++      return '—';
+     }
+     if (x === -2) {
+       return '&infin;';
+@@ -133,36 +142,78 @@
+     return ['E2BIG', 'NaN'].some((badStr) => str.includes(badStr)) ? `…` : str;
+   },
+ 
++  /** "5 dní", "2 hodiny", ... (nominative) */
+   timeInterval(seconds) {
+-    const days = Math.floor(seconds / 86_400);
++    const s = Math.max(0, Math.floor(seconds));
++    const days = Math.floor(s / 86_400);
++    if (days) {
++      return this.countString(days, 'den', 'dny', 'dní');
++    }
++
++    const hours = Math.floor((s % 86_400) / 3600);
++    if (hours) {
++      return this.countString(hours, 'hodina', 'hodiny', 'hodin');
++    }
++
++    const minutes = Math.floor((s % 3600) / 60);
++    if (minutes) {
++      return this.countString(minutes, 'minuta', 'minuty', 'minut');
++    }
++
++    return this.countString(s % 60, 'sekunda', 'sekundy', 'sekund');
++  },
++
++  /** "za 5 minut", "za 1 hodinu", ... (accusative) */
++  timeIn(seconds) {
++    const s = Math.max(0, Math.floor(seconds));
++    const days = Math.floor(s / 86_400);
+     if (days) {
+-      return this.countString('day', 'days', days);
++      return this.countString(days, 'den', 'dny', 'dní');
+     }
+ 
+-    const hours = Math.floor((seconds % 86_400) / 3600);
++    const hours = Math.floor((s % 86_400) / 3600);
+     if (hours) {
+-      return this.countString('hour', 'hours', hours);
++      return this.countString(hours, 'hodinu', 'hodiny', 'hodin');
+     }
+ 
+-    const minutes = Math.floor((seconds % 3600) / 60);
++    const minutes = Math.floor((s % 3600) / 60);
+     if (minutes) {
+-      return this.countString('minute', 'minutes', minutes);
++      return this.countString(minutes, 'minutu', 'minuty', 'minut');
+     }
+ 
+-    seconds = Math.floor(seconds % 60);
+-    return this.countString('second', 'seconds', seconds);
++    return this.countString(s % 60, 'sekundu', 'sekundy', 'sekund');
++  },
++
++  /** "před 5 minutami", "před 1 hodinou", ... (instrumental) */
++  timeAgo(seconds) {
++    const s = Math.max(0, Math.floor(seconds));
++    const days = Math.floor(s / 86_400);
++    if (days) {
++      return `před ${this.countString(days, 'dnem', 'dny', 'dny')}`;
++    }
++
++    const hours = Math.floor((s % 86_400) / 3600);
++    if (hours) {
++      return `před ${this.countString(hours, 'hodinou', 'hodinami', 'hodinami')}`;
++    }
++
++    const minutes = Math.floor((s % 3600) / 60);
++    if (minutes) {
++      return `před ${this.countString(minutes, 'minutou', 'minutami', 'minutami')}`;
++    }
++
++    return `před ${this.countString(s % 60, 'sekundou', 'sekundami', 'sekundami')}`;
+   },
+ 
+   timestamp(seconds) {
+     if (!seconds) {
+-      return 'N/A';
++      return 'neuvedeno';
+     }
+ 
+     const myDate = new Date(seconds * 1000);
+     const now = new Date();
+ 
+     let date = '';
+-    let time = '';
+ 
+     const sameYear = now.getFullYear() === myDate.getFullYear();
+     const sameMonth = now.getMonth() === myDate.getMonth();
+@@ -170,40 +221,19 @@
+     const dateDiff = now.getDate() - myDate.getDate();
+     if (sameYear && sameMonth && Math.abs(dateDiff) <= 1) {
+       if (dateDiff === 0) {
+-        date = 'Today';
++        date = 'Dnes';
+       } else if (dateDiff === 1) {
+-        date = 'Yesterday';
++        date = 'Včera';
+       } else {
+-        date = 'Tomorrow';
++        date = 'Zítra';
+       }
+     } else {
+-      date = myDate.toDateString();
+-    }
+-
+-    let hours = myDate.getHours();
+-    let period = 'AM';
+-    if (hours > 12) {
+-      hours = hours - 12;
+-      period = 'PM';
+-    }
+-    if (hours === 0) {
+-      hours = 12;
+-    }
+-    if (hours < 10) {
+-      hours = `0${hours}`;
+-    }
+-    let minutes = myDate.getMinutes();
+-    if (minutes < 10) {
+-      minutes = `0${minutes}`;
+-    }
+-    seconds = myDate.getSeconds();
+-    if (seconds < 10) {
+-      seconds = `0${seconds}`;
++      date = myDate.toLocaleDateString('cs-CZ');
+     }
+ 
+-    time = [hours, minutes, seconds].join(':');
++    const time = myDate.toLocaleTimeString('cs-CZ', { hour12: false });
+ 
+-    return [date, time, period].join(' ');
++    return `${date} ${time}`;
+   },
+ 
+   toKBps(Bps) {
+diff -ruN trans-orig/transmission-4.0.6/web/src/inspector.js transmission-4.0.6/web/src/inspector.js
+--- a/web/src/inspector.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/inspector.js	2027-01-02 15:01:36.016024612 +0100
+@@ -92,33 +92,33 @@
+       return rhs;
+     };
+ 
+-    append_section_title('Activity');
++    append_section_title('Aktivita');
+     let rows = [
+-      ['have', 'Have:'],
+-      ['availability', 'Availability:'],
+-      ['uploaded', 'Uploaded:'],
+-      ['downloaded', 'Downloaded:'],
+-      ['state', 'State:'],
+-      ['running_time', 'Running time:'],
+-      ['remaining_time', 'Remaining:'],
+-      ['last_activity', 'Last activity:'],
+-      ['error', 'Error:'],
++      ['have', 'Máte:'],
++      ['availability', 'Dostupnost:'],
++      ['uploaded', 'Odesláno:'],
++      ['downloaded', 'Staženo:'],
++      ['state', 'Stav:'],
++      ['running_time', 'Doba běhu:'],
++      ['remaining_time', 'Zbývá:'],
++      ['last_activity', 'Poslední aktivita:'],
++      ['error', 'Chyba:'],
+     ];
+     for (const [name, text] of rows) {
+       elements[name] = append_row(text);
+     }
+ 
+-    append_section_title('Details');
++    append_section_title('Podrobnosti');
+     rows = [
+-      ['size', 'Size:'],
+-      ['location', 'Location:'],
++      ['size', 'Velikost:'],
++      ['location', 'Umístění:'],
+       ['hash', 'Hash:'],
+-      ['privacy', 'Privacy:'],
+-      ['origin', 'Origin:'],
+-      ['dateAdded', 'Date added:'],
++      ['privacy', 'Soukromí:'],
++      ['origin', 'Původ:'],
++      ['dateAdded', 'Přidáno:'],
+       ['magnetLink', 'Magnet:'],
+-      ['comment', 'Comment:'],
+-      ['labels', 'Labels:'],
++      ['comment', 'Komentář:'],
++      ['labels', 'Štítky:'],
+     ];
+     for (const [name, text] of rows) {
+       elements[name] = append_row(text);
+@@ -148,7 +148,7 @@
+     table.classList.add('peer-list');
+     const thead = document.createElement('thead');
+     const tr = document.createElement('tr');
+-    const names = ['', 'Up', 'Down', 'Done', 'Status', 'Address', 'Client'];
++    const names = ['', 'Odesílání', 'Stahování', 'Hotovo', 'Stav', 'Adresa', 'Klient'];
+     for (const [index, name] of names.entries()) {
+       const th = document.createElement('th');
+       const classname = peer_column_classes[index];
+@@ -185,10 +185,10 @@
+     const elements = createTextualTabsContainer(
+       'inspector',
+       [
+-        ['inspector-tab-info', pages.info.root, 'Info'],
+-        ['inspector-tab-peers', pages.peers.root, 'Peers'],
+-        ['inspector-tab-tiers', pages.tiers.root, 'Tiers'],
+-        ['inspector-tab-files', pages.files.root, 'Files'],
++        ['inspector-tab-info', pages.info.root, 'Informace'],
++        ['inspector-tab-peers', pages.peers.root, 'Peery'],
++        ['inspector-tab-tiers', pages.tiers.root, 'Trackery'],
++        ['inspector-tab-files', pages.files.root, 'Soubory'],
+       ],
+       on_activated.bind(this)
+     );
+@@ -252,9 +252,9 @@
+   }
+ 
+   _updateInfo() {
+-    const none = 'None';
+-    const mixed = 'Mixed';
+-    const unknown = 'Unknown';
++    const none = 'Žádné';
++    const mixed = 'Různé';
++    const unknown = 'Neznámé';
+     const fmt = Formatter;
+     const now = Date.now();
+     const { elements: e, torrents } = this;
+@@ -268,9 +268,9 @@
+     if (torrents.length === 0) {
+       string = none;
+     } else if (torrents.every((t) => t.isFinished())) {
+-      string = 'Finished';
++      string = 'Dokončeno';
+     } else if (torrents.every((t) => t.isStopped())) {
+-      string = 'Paused';
++      string = 'Pozastaveno';
+     } else {
+       const get = (t) => t.getStateString();
+       const first = get(torrents[0]);
+@@ -302,15 +302,15 @@
+       string = fmt.percentString(d);
+ 
+       if (unverified) {
+-        string = `${fmt.size(verified)} of ${fmt.size(
++        string = `${fmt.size(verified)} z ${fmt.size(
+           sizeWhenDone
+-        )} (${string}%), ${fmt.size(unverified)} Unverified`;
++        )} (${string} %), ${fmt.size(unverified)} neověřeno`;
+       } else if (leftUntilDone) {
+-        string = `${fmt.size(verified)} of ${fmt.size(
++        string = `${fmt.size(verified)} z ${fmt.size(
+           sizeWhenDone
+-        )} (${string}%)`;
++        )} (${string} %)`;
+       } else {
+-        string = `${fmt.size(verified)} (100%)`;
++        string = `${fmt.size(verified)} (100 %)`;
+       }
+     }
+ 
+@@ -343,7 +343,7 @@
+         0
+       );
+       string = f
+-        ? `${fmt.size(d)} (+${fmt.size(f)} discarded after failed checksum)`
++        ? `${fmt.size(d)} (+${fmt.size(f)} zahozeno po neúspěšné kontrole součtu)`
+         : fmt.size(d);
+     }
+ 
+@@ -363,7 +363,7 @@
+           0
+         ) ||
+         torrents.reduce((accumulator, t) => accumulator + t.getHaveValid(), 0);
+-      string = `${fmt.size(uploaded)} (Ratio: ${fmt.ratioString(
++      string = `${fmt.size(uploaded)} (Poměr: ${fmt.ratioString(
+         Utils.ratio(uploaded, denominator)
+       )})`;
+     }
+@@ -410,8 +410,7 @@
+       const now_seconds = Math.floor(now / 1000);
+       if (0 < latest && latest <= now_seconds) {
+         const idle_secs = now_seconds - latest;
+-        string =
+-          idle_secs < 5 ? 'Active now' : `${fmt.timeInterval(idle_secs)} ago`;
++        string = idle_secs < 5 ? 'Aktivní nyní' : fmt.timeAgo(idle_secs);
+       } else {
+         string = none;
+       }
+@@ -442,13 +441,18 @@
+           (accumulator, t) => accumulator + t.getPieceCount(),
+           0
+         );
+-        const pieceString = fmt.number(pieceCount);
++        const pieceString = fmt.countString(
++          pieceCount,
++          'část',
++          'části',
++          'částí'
++        );
+         const pieceSize = get(torrents[0]);
+         string = torrents.every((t) => get(t) === pieceSize)
+-          ? `${fmt.size(size)} (${pieceString} pieces @ ${fmt.mem(pieceSize)})`
+-          : `${fmt.size(size)} (${pieceString} pieces)`;
++          ? `${fmt.size(size)} (${pieceString} po ${fmt.mem(pieceSize)})`
++          : `${fmt.size(size)} (${pieceString})`;
+       } else {
+-        string = 'None';
++        string = none;
+       }
+     }
+     setTextContent(e.info.size, fmt.stringSanitizer(string));
+@@ -472,9 +476,9 @@
+       if (!torrents.every((t) => get(t) === first)) {
+         string = mixed;
+       } else if (first) {
+-        string = 'Private to this tracker -- DHT and PEX disabled';
++        string = 'Soukromý pouze pro tento tracker – DHT a PEX vypnuty';
+       } else {
+-        string = 'Public torrent';
++        string = 'Veřejný torrent';
+       }
+     }
+     setTextContent(e.info.privacy, string);
+@@ -521,13 +525,13 @@
+       } else if (empty_creator && empty_date) {
+         string = unknown;
+       } else if (empty_date && !empty_creator) {
+-        string = `Created by ${creator}`;
++        string = `Vytvořil ${creator}`;
+       } else if (empty_creator && !empty_date) {
+-        string = `Created on ${new Date(date * 1000).toDateString()}`;
++        string = `Vytvořeno ${new Date(date * 1000).toLocaleDateString('cs-CZ')}`;
+       } else {
+-        string = `Created by ${creator} on ${new Date(
++        string = `Vytvořil ${creator} dne ${new Date(
+           date * 1000
+-        ).toDateString()}`;
++        ).toLocaleDateString('cs-CZ')}`;
+       }
+     }
+     setTextContent(e.info.origin, string);
+@@ -549,7 +553,7 @@
+       const get = (t) => t.getDateAdded();
+       const first = get(torrents[0]);
+       string = torrents.every((t) => get(t) === first)
+-        ? new Date(first * 1000).toDateString()
++        ? new Date(first * 1000).toLocaleDateString('cs-CZ')
+         : mixed;
+     }
+     setTextContent(e.info.dateAdded, string);
+@@ -572,18 +576,18 @@
+ 
+   static _peerStatusTitle(flag_string) {
+     const texts = Object.seal({
+-      '?': "We unchoked this peer, but they're not interested",
+-      D: 'Downloading from this peer',
+-      E: 'Encrypted Connection',
+-      H: 'Peer was discovered through Distributed Hash Table (DHT)',
+-      I: 'Peer is an incoming connection',
+-      K: "Peer has unchoked us, but we're not interested",
+-      O: 'Optimistic unchoke',
+-      T: 'Peer is connected via uTP',
+-      U: 'Uploading to peer',
+-      X: 'Peer was discovered through Peer Exchange (PEX)',
+-      d: "We would download from this peer if they'd let us",
+-      u: "We would upload to this peer if they'd ask",
++      '?': 'Tento peer je odblokovaný, ale nemá zájem',
++      D: 'Stahování od tohoto peeru',
++      E: 'Šifrované připojení',
++      H: 'Peer nalezen přes distribuovanou hashovací tabulku (DHT)',
++      I: 'Peer je příchozí spojení',
++      K: 'Peer nás odblokoval, ale nemáme zájem',
++      O: 'Optimistické odblokování',
++      T: 'Peer je připojen přes uTP',
++      U: 'Odesílání tomuto peeru',
++      X: 'Peer nalezen přes Peer Exchange (PEX)',
++      d: 'Stahovali bychom od tohoto peeru, kdyby nám to dovolil',
++      u: 'Odesílali bychom tomuto peeru, kdyby si řekl',
+     });
+ 
+     return [...flag_string]
+@@ -657,40 +661,45 @@
+   static getAnnounceState(tracker) {
+     switch (tracker.announceState) {
+       case Torrent._TrackerActive:
+-        return 'Announce in progress';
++        return 'Probíhá ohlášení na tracker';
+       case Torrent._TrackerWaiting: {
+         const timeUntilAnnounce = Math.max(
+           0,
+           tracker.nextAnnounceTime - Date.now() / 1000
+         );
+-        return `Next announce in ${Formatter.timeInterval(timeUntilAnnounce)}`;
++        return `Další ohlášení za ${Formatter.timeIn(timeUntilAnnounce)}`;
+       }
+       case Torrent._TrackerQueued:
+-        return 'Announce is queued';
++        return 'Ohlášení je ve frontě';
+       case Torrent._TrackerInactive:
+         return tracker.isBackup
+-          ? 'Tracker will be used as a backup'
+-          : 'Announce not scheduled';
++          ? 'Tracker bude použit jako záložní'
++          : 'Ohlášení není naplánováno';
+       default:
+-        return `unknown announce state: ${tracker.announceState}`;
++        return `neznámý stav ohlášení: ${tracker.announceState}`;
+     }
+   }
+ 
+   static lastAnnounceStatus(tracker) {
+-    let lastAnnounceLabel = 'Last Announce';
+-    let lastAnnounce = ['N/A'];
++    let lastAnnounceLabel = 'Poslední ohlášení';
++    let lastAnnounce = ['neuvedeno'];
+ 
+     if (tracker.hasAnnounced) {
+       const lastAnnounceTime = Formatter.timestamp(tracker.lastAnnounceTime);
+       if (tracker.lastAnnounceSucceeded) {
+         lastAnnounce = [
+           lastAnnounceTime,
+-          ' (got ',
+-          Formatter.countString('peer', 'peers', tracker.lastAnnouncePeerCount),
++          ' (získáno ',
++          Formatter.countString(
++            tracker.lastAnnouncePeerCount,
++            'peer',
++            'peery',
++            'peerů'
++          ),
+           ')',
+         ];
+       } else {
+-        lastAnnounceLabel = 'Announce error';
++        lastAnnounceLabel = 'Chyba ohlášení';
+         lastAnnounce = [
+           tracker.lastAnnounceResult ? `${tracker.lastAnnounceResult} - ` : '',
+           lastAnnounceTime,
+@@ -704,15 +713,15 @@
+   }
+ 
+   static lastScrapeStatus(tracker) {
+-    let lastScrapeLabel = 'Last Scrape';
+-    let lastScrape = 'N/A';
++    let lastScrapeLabel = 'Poslední scrape';
++    let lastScrape = 'neuvedeno';
+ 
+     if (tracker.hasScraped) {
+       const lastScrapeTime = Formatter.timestamp(tracker.lastScrapeTime);
+       if (tracker.lastScrapeSucceeded) {
+         lastScrape = lastScrapeTime;
+       } else {
+-        lastScrapeLabel = 'Scrape error';
++        lastScrapeLabel = 'Chyba scrape';
+         lastScrape =
+           (tracker.lastScrapeResult ? `${tracker.lastScrapeResult} - ` : '') +
+           lastScrapeTime;
+@@ -742,7 +751,7 @@
+   }
+ 
+   _updateTiers() {
+-    const na = 'N/A';
++    const na = 'neuvedeno';
+     const { list } = this.elements.tiers;
+     const { torrents } = this;
+ 
+@@ -771,7 +780,7 @@
+         let element = document.createElement('div');
+         const site = Inspector._getOrigin(tracker);
+         element.classList.add('tier-list-tracker');
+-        setTextContent(element, `${site} - tier ${tracker.tier + 1}`);
++        setTextContent(element, `${site} – úroveň ${tracker.tier + 1}`);
+         element.setAttribute('title', tracker.announce);
+         tier_div.append(element);
+ 
+@@ -787,7 +796,7 @@
+         element.classList.add('tier-seeders');
+         setTextContent(
+           element,
+-          `Seeders: ${tracker.seederCount > -1 ? tracker.seederCount : na}`
++          `Seedy: ${tracker.seederCount > -1 ? tracker.seederCount : na}`
+         );
+         tier_div.append(element);
+ 
+@@ -800,7 +809,7 @@
+         element.classList.add('tier-leechers');
+         setTextContent(
+           element,
+-          `Leechers: ${tracker.leecherCount > -1 ? tracker.leecherCount : na}`
++          `Stahující: ${tracker.leecherCount > -1 ? tracker.leecherCount : na}`
+         );
+         tier_div.append(element);
+ 
+@@ -816,7 +825,7 @@
+         element.classList.add('tier-downloads');
+         setTextContent(
+           element,
+-          `Downloads: ${
++          `Stažení: ${
+             tracker.downloadCount > -1 ? tracker.downloadCount : na
+           }`
+         );
+diff -ruN trans-orig/transmission-4.0.6/web/src/labels-dialog.js transmission-4.0.6/web/src/labels-dialog.js
+--- a/web/src/labels-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/labels-dialog.js	2027-01-02 15:01:36.010741967 +0100
+@@ -68,13 +68,13 @@
+ 
+   static _create() {
+     const elements = createDialogContainer('labels-dialog');
+-    elements.root.setAttribute('aria-label', 'Edit Labels');
+-    elements.heading.textContent = 'Edit Labels:';
+-    elements.confirm.textContent = 'Save';
++    elements.root.setAttribute('aria-label', 'Upravit štítky');
++    elements.heading.textContent = 'Upravit štítky:';
++    elements.confirm.textContent = 'Uložit';
+ 
+     const label = document.createElement('label');
+     label.setAttribute('for', 'torrent-labels');
+-    label.textContent = 'Labels:';
++    label.textContent = 'Štítky:';
+     elements.workarea.append(label);
+ 
+     const entry = document.createElement('input');
+diff -ruN trans-orig/transmission-4.0.6/web/src/move-dialog.js transmission-4.0.6/web/src/move-dialog.js
+--- a/web/src/move-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/move-dialog.js	2027-01-02 15:01:36.010833405 +0100
+@@ -57,13 +57,13 @@
+ 
+   static _create() {
+     const elements = createDialogContainer('move-dialog');
+-    elements.root.setAttribute('aria-label', 'Move Torrent');
+-    elements.heading.textContent = 'Set Torrent Location';
+-    confirm.textContent = 'Apply';
++    elements.root.setAttribute('aria-label', 'Přesunout torrent');
++    elements.heading.textContent = 'Nastavit umístění torrentu';
++    elements.confirm.textContent = 'Použít';
+ 
+     const label = document.createElement('label');
+     label.setAttribute('for', 'torrent-path');
+-    label.textContent = 'Location:';
++    label.textContent = 'Umístění:';
+     elements.workarea.append(label);
+ 
+     const entry = document.createElement('input');
+diff -ruN trans-orig/transmission-4.0.6/web/src/notifications.js transmission-4.0.6/web/src/notifications.js
+--- a/web/src/notifications.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/notifications.js	2027-01-02 15:01:36.010898734 +0100
+@@ -17,7 +17,7 @@
+     this.prefs.notifications_enabled = enabled;
+     setTextContent(
+       this._toggle,
+-      `${enabled ? 'Disable' : 'Enable'} Notifications`
++      `${enabled ? 'Vypnout' : 'Zapnout'} oznámení`
+     );
+   }
+ 
+diff -ruN trans-orig/transmission-4.0.6/web/src/open-dialog.js transmission-4.0.6/web/src/open-dialog.js
+--- a/web/src/open-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/open-dialog.js	2027-01-02 15:01:36.011037845 +0100
+@@ -44,7 +44,7 @@
+     const path = this.elements.folder_input.value;
+     this.remote.getFreeSpace(path, (dir, bytes) => {
+       if (!this.closed) {
+-        const string = bytes > 0 ? `${Formatter.size(bytes)} Free` : '';
++        const string = bytes > 0 ? `${Formatter.size(bytes)} volného místa` : '';
+         this.elements.freespace.textContent = string;
+       }
+     });
+@@ -75,10 +75,10 @@
+         };
+         remote.sendRequest(o, (response) => {
+           if (response.result !== 'success') {
+-            alert(`Error adding "${file.name}": ${response.result}`);
++            alert(`Chyba při přidávání „${file.name}“: ${response.result}`);
+             controller.setCurrentPopup(
+               new AlertDialog({
+-                heading: `Error adding "${file.name}"`,
++                heading: `Chyba při přidávání „${file.name}“`,
+                 message: response.result,
+               })
+             );
+@@ -105,7 +105,7 @@
+         if (payload.result !== 'success') {
+           controller.setCurrentPopup(
+             new AlertDialog({
+-              heading: `Error adding "${url}"`,
++              heading: `Chyba při přidávání „${url}“`,
+               message: payload.result,
+             })
+           );
+@@ -121,13 +121,13 @@
+     const { confirm, root, heading, workarea } = elements;
+ 
+     root.classList.add('open-torrent');
+-    heading.textContent = 'Add Torrents';
+-    confirm.textContent = 'Add';
++    heading.textContent = 'Přidat torrenty';
++    confirm.textContent = 'Přidat';
+ 
+     let input_id = makeUUID();
+     let label = document.createElement('label');
+     label.setAttribute('for', input_id);
+-    label.textContent = 'Please select torrent files to add:';
++    label.textContent = 'Vyberte soubory torrentů k přidání:';
+     workarea.append(label);
+ 
+     let input = document.createElement('input');
+@@ -141,7 +141,7 @@
+     input_id = makeUUID();
+     label = document.createElement('label');
+     label.setAttribute('for', input_id);
+-    label.textContent = 'Or enter a URL:';
++    label.textContent = 'Nebo zadejte URL:';
+     workarea.append(label);
+ 
+     input = document.createElement('input');
+@@ -160,7 +160,7 @@
+     label = document.createElement('label');
+     label.id = 'add-dialog-folder-label';
+     label.for = input_id;
+-    label.textContent = 'Destination folder: ';
++    label.textContent = 'Cílová složka: ';
+     workarea.append(label);
+ 
+     const freespace = document.createElement('span');
+@@ -190,7 +190,7 @@
+     label = document.createElement('label');
+     label.id = 'auto-start-label';
+     label.setAttribute('for', check.id);
+-    label.textContent = 'Start when added';
++    label.textContent = 'Spustit po přidání';
+     checkarea.append(label);
+ 
+     return elements;
+diff -ruN trans-orig/transmission-4.0.6/web/src/overflow-menu.js transmission-4.0.6/web/src/overflow-menu.js
+--- a/web/src/overflow-menu.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/overflow-menu.js	2027-01-02 15:05:02.175004502 +0100
+@@ -27,6 +27,32 @@
+   return button;
+ }
+ 
++function make_speed_input(id, label_text, value, list_id, placeholder) {
++  const row = document.createElement('div');
++  row.classList.add('speed-row');
++
++  const label = document.createElement('label');
++  label.setAttribute('for', id);
++  label.textContent = label_text;
++  row.append(label);
++
++  const input = document.createElement('input');
++  input.id = id;
++  input.type = 'number';
++  input.min = '0';
++  input.step = '1';
++  input.inputMode = 'numeric';
++  input.placeholder = placeholder;
++  input.value = value;
++  input.dataset.lastValid = value;
++  if (list_id) {
++    input.setAttribute('list', list_id);
++  }
++  row.append(input);
++
++  return { input, label, row };
++}
++
+ export class OverflowMenu extends EventTarget {
+   constructor(session_manager, prefs, remote, action_manager) {
+     super();
+@@ -85,9 +111,46 @@
+   }
+ 
+   _onSessionChange(event_) {
+-    const { alt_speed_check } = this.elements;
++    const {
++      alt_speed_check,
++      alt_speed_down_input,
++      alt_speed_up_input,
++      speed_down_input,
++      speed_up_input,
++    } = this.elements;
+     const { session_properties } = event_;
+     alt_speed_check.checked = session_properties[RPC._TurtleState];
++
++    const sync_limit = (input, limited, limit) => {
++      if (input) {
++        input.dataset.lastValid = `${limit}`;
++        if (input !== document.activeElement) {
++          input.value = limited ? `${limit}` : '';
++        }
++      }
++    };
++    sync_limit(
++      speed_down_input,
++      session_properties[RPC._DownSpeedLimited],
++      session_properties[RPC._DownSpeedLimit]
++    );
++    sync_limit(
++      speed_up_input,
++      session_properties[RPC._UpSpeedLimited],
++      session_properties[RPC._UpSpeedLimit]
++    );
++    if (alt_speed_down_input) {
++      alt_speed_down_input.dataset.lastValid = `${session_properties[RPC._TurtleDownSpeedLimit]}`;
++      if (alt_speed_down_input !== document.activeElement) {
++        alt_speed_down_input.value = `${session_properties[RPC._TurtleDownSpeedLimit]}`;
++      }
++    }
++    if (alt_speed_up_input) {
++      alt_speed_up_input.dataset.lastValid = `${session_properties[RPC._TurtleUpSpeedLimit]}`;
++      if (alt_speed_up_input !== document.activeElement) {
++        alt_speed_up_input.value = `${session_properties[RPC._TurtleUpSpeedLimit]}`;
++      }
++    }
+   }
+ 
+   _onPrefsChange(event_) {
+@@ -146,7 +209,7 @@
+     const root = document.createElement('div');
+     root.classList.add('overflow-menu', 'popup');
+ 
+-    let section = make_section('display', 'Display');
++    let section = make_section('display', 'Zobrazení');
+     root.append(section);
+ 
+     let options = document.createElement('div');
+@@ -161,7 +224,7 @@
+ 
+     let label = document.createElement('label');
+     label.id = 'display-sort-mode-label';
+-    label.textContent = 'Sort by';
++    label.textContent = 'Řadit podle';
+     div.append(label);
+ 
+     let select = document.createElement('select');
+@@ -170,14 +233,14 @@
+     div.append(select);
+ 
+     const sort_modes = [
+-      [Prefs.SortByActivity, 'Activity'],
+-      [Prefs.SortByAge, 'Age'],
+-      [Prefs.SortByName, 'Name'],
+-      [Prefs.SortByProgress, 'Progress'],
+-      [Prefs.SortByQueue, 'Queue order'],
+-      [Prefs.SortByRatio, 'Ratio'],
+-      [Prefs.SortBySize, 'Size'],
+-      [Prefs.SortByState, 'State'],
++      [Prefs.SortByActivity, 'Aktivita'],
++      [Prefs.SortByAge, 'Stáří'],
++      [Prefs.SortByName, 'Název'],
++      [Prefs.SortByProgress, 'Postup'],
++      [Prefs.SortByQueue, 'Pořadí ve frontě'],
++      [Prefs.SortByRatio, 'Poměr'],
++      [Prefs.SortBySize, 'Velikost'],
++      [Prefs.SortByState, 'Stav'],
+     ];
+     for (const [value, text] of sort_modes) {
+       const option = document.createElement('option');
+@@ -207,7 +270,7 @@
+     label = document.createElement('label');
+     label.id = 'display-sort-reverse-label';
+     label.setAttribute('for', check.id);
+-    label.textContent = 'Reverse sort';
++    label.textContent = 'Obrácené řazení';
+     div.append(label);
+ 
+     check.checked = this.prefs.sort_direction !== Prefs.SortAscending;
+@@ -273,33 +336,19 @@
+     label.id = 'display-fullscreen-label';
+     label.for = check.id;
+     label.setAttribute('for', check.id);
+-    label.textContent = 'Fullscreen';
++    label.textContent = 'Celá obrazovka';
+     div.append(label);
+ 
+-    section = make_section('speed', 'Speed Limit');
++    section = make_section('speed', 'Rychlostní limity');
+     root.append(section);
+ 
+     options = document.createElement('div');
+     options.id = 'speed-options';
+     section.append(options);
+ 
+-    // speed up
+-
+-    div = document.createElement('div');
+-    div.classList.add('speed-up');
+-    options.append(div);
+-
+-    label = document.createElement('label');
+-    label.id = 'speed-up-label';
+-    label.textContent = 'Upload:';
+-    div.append(label);
+-
+-    const unlimited = 'Unlimited';
+-    select = document.createElement('select');
+-    select.id = 'speed-up-select';
+-    div.append(select);
+-
+-    const speeds = [
++    const datalist = document.createElement('datalist');
++    datalist.id = 'speed-presets';
++    for (const speed of [
+       '50',
+       '100',
+       '250',
+@@ -308,82 +357,86 @@
+       '2500',
+       '5000',
+       '10000',
+-      unlimited,
+-    ];
+-    for (const speed of [
+-      ...new Set(speeds)
+-        .add(`${session_properties[RPC._UpSpeedLimit]}`)
+-        .values(),
+-    ].sort((a, b) => a - b)) {
++    ]) {
+       const option = document.createElement('option');
+       option.value = speed;
+-      option.textContent =
+-        speed === unlimited ? unlimited : Formatter.speed(speed);
+-      select.append(option);
++      datalist.append(option);
+     }
++    options.append(datalist);
+ 
+-    label.setAttribute('for', select.id);
+-    select.value = session_properties[RPC._UpSpeedLimited]
+-      ? `${session_properties[RPC._UpSpeedLimit]}`
+-      : unlimited;
+-    select.addEventListener('change', (event_) => {
+-      const { value } = event_.target;
+-      console.log(event_);
+-      if (value === unlimited) {
+-        this.remote.savePrefs({ [RPC._UpSpeedLimited]: false });
+-      } else {
+-        this.remote.savePrefs({
+-          [RPC._UpSpeedLimited]: true,
+-          [RPC._UpSpeedLimit]: Number.parseInt(value, 10),
+-        });
++    const save_speed_limit = (input, enabled_key, limit_key) => {
++      const raw = input.value.trim();
++      if (raw === '' || Number(raw) === 0) {
++        input.value = '';
++        this.remote.savePrefs({ [enabled_key]: false });
++        return;
+       }
+-    });
+-
+-    // speed down
++      const parsed = Math.floor(Number(raw));
++      if (!Number.isFinite(parsed) || parsed < 1) {
++        const fallback =
++          Number(input.dataset.lastValid) ||
++          Number(session_properties[limit_key]) ||
++          50;
++        input.value = `${fallback}`;
++        return;
++      }
++      input.value = `${parsed}`;
++      input.dataset.lastValid = `${parsed}`;
++      this.remote.savePrefs({
++        [enabled_key]: true,
++        [limit_key]: parsed,
++      });
++    };
+ 
+-    div = document.createElement('div');
+-    div.classList.add('speed-down');
+-    options.append(div);
++    const wire_speed_limit = (input, enabled_key, limit_key) => {
++      input.addEventListener('change', () => {
++        save_speed_limit(input, enabled_key, limit_key);
++      });
++      input.addEventListener('keydown', (event_) => {
++        if (event_.key === 'Enter') {
++          event_.preventDefault();
++          input.blur();
++        }
++      });
++    };
+ 
+-    label = document.createElement('label');
+-    label.id = 'speed-down-label';
+-    label.textContent = 'Download:';
+-    div.append(label);
++    // download limit (custom value in kB/s, empty/0 = unlimited)
+ 
+-    select = document.createElement('select');
+-    select.id = 'speed-down-select';
+-    div.append(select);
++    let row = make_speed_input(
++      'speed-down-input',
++      'Stahování (kB/s):',
++      session_properties[RPC._DownSpeedLimited]
++        ? `${session_properties[RPC._DownSpeedLimit]}`
++        : '',
++      datalist.id,
++      'neomezeno'
++    );
++    options.append(row.row);
++    row.input.dataset.lastValid = `${session_properties[RPC._DownSpeedLimit] || 50}`;
++    elements.speed_down_input = row.input;
++    wire_speed_limit(
++      row.input,
++      RPC._DownSpeedLimited,
++      RPC._DownSpeedLimit
++    );
+ 
+-    for (const speed of [
+-      ...new Set(speeds)
+-        .add(`${session_properties[RPC._DownSpeedLimit]}`)
+-        .values(),
+-    ].sort((a, b) => a - b)) {
+-      const option = document.createElement('option');
+-      option.value = speed;
+-      option.textContent =
+-        speed === unlimited ? unlimited : Formatter.speed(speed);
+-      select.append(option);
+-    }
++    // upload limit
+ 
+-    label.setAttribute('for', select.id);
+-    select.value = session_properties[RPC._DownSpeedLimited]
+-      ? `${session_properties[RPC._DownSpeedLimit]}`
+-      : unlimited;
+-    select.addEventListener('change', (event_) => {
+-      const { value } = event_.target;
+-      console.log(event_);
+-      if (value === unlimited) {
+-        this.remote.savePrefs({ [RPC._DownSpeedLimited]: false });
+-      } else {
+-        this.remote.savePrefs({
+-          [RPC._DownSpeedLimited]: true,
+-          [RPC._DownSpeedLimit]: Number.parseInt(value, 10),
+-        });
+-      }
+-    });
++    row = make_speed_input(
++      'speed-up-input',
++      'Odesílání (kB/s):',
++      session_properties[RPC._UpSpeedLimited]
++        ? `${session_properties[RPC._UpSpeedLimit]}`
++        : '',
++      datalist.id,
++      'neomezeno'
++    );
++    options.append(row.row);
++    row.input.dataset.lastValid = `${session_properties[RPC._UpSpeedLimit] || 50}`;
++    elements.speed_up_input = row.input;
++    wire_speed_limit(row.input, RPC._UpSpeedLimited, RPC._UpSpeedLimit);
+ 
+-    // alt speed
++    // slow profile (alternative speed limits)
+ 
+     div = document.createElement('div');
+     div.classList.add('alt-speed');
+@@ -409,19 +462,67 @@
+     label = document.createElement('label');
+     label.id = 'alt-speed-label';
+     label.setAttribute('for', check.id);
+-    label.textContent = 'Use Temp limits';
++    label.textContent = 'Pomalý profil';
+     div.append(label);
+ 
+     label = document.createElement('label');
+     label.id = 'alt-speed-values-label';
+     label.setAttribute('for', check.id);
+-
+-    const up = Formatter.speed(session_properties[RPC._TurtleUpSpeedLimit]);
+-    const dn = Formatter.speed(session_properties[RPC._TurtleDownSpeedLimit]);
+-    label.textContent = `(${up} up, ${dn} down)`;
++    label.textContent = 'Alternativní limity (želva)';
+     div.append(label);
+ 
+-    section = make_section('actions', 'Actions');
++    const save_alt_limit = (input, key) => {
++      const parsed = Math.floor(Number(input.value.trim()));
++      if (!Number.isFinite(parsed) || parsed < 1) {
++        const fallback =
++          Number(input.dataset.lastValid) ||
++          Number(session_properties[key]) ||
++          50;
++        input.value = `${fallback}`;
++        return;
++      }
++      input.value = `${parsed}`;
++      input.dataset.lastValid = `${parsed}`;
++      this.remote.savePrefs({ [key]: parsed });
++    };
++
++    const wire_alt_limit = (input, key) => {
++      input.addEventListener('change', () => {
++        save_alt_limit(input, key);
++      });
++      input.addEventListener('keydown', (event_) => {
++        if (event_.key === 'Enter') {
++          event_.preventDefault();
++          input.blur();
++        }
++      });
++    };
++
++    row = make_speed_input(
++      'alt-speed-down-input',
++      'Pomalý profil – stahování:',
++      `${session_properties[RPC._TurtleDownSpeedLimit]}`,
++      datalist.id,
++      'kB/s'
++    );
++    row.row.classList.add('alt-speed-row');
++    options.append(row.row);
++    elements.alt_speed_down_input = row.input;
++    wire_alt_limit(row.input, RPC._TurtleDownSpeedLimit);
++
++    row = make_speed_input(
++      'alt-speed-up-input',
++      'Pomalý profil – odesílání:',
++      `${session_properties[RPC._TurtleUpSpeedLimit]}`,
++      datalist.id,
++      'kB/s'
++    );
++    row.row.classList.add('alt-speed-row');
++    options.append(row.row);
++    elements.alt_speed_up_input = row.input;
++    wire_alt_limit(row.input, RPC._TurtleUpSpeedLimit);
++
++    section = make_section('actions', 'Akce');
+     root.append(section);
+ 
+     for (const action_name of [
+@@ -433,7 +534,7 @@
+       actions[action_name] = make_button(section, text, action_name, on_click);
+     }
+ 
+-    section = make_section('info', 'Info');
++    section = make_section('info', 'Informace');
+     root.append(section);
+ 
+     options = document.createElement('div');
+@@ -448,7 +549,7 @@
+       actions[action_name] = make_button(options, text, action_name, on_click);
+     }
+ 
+-    section = make_section('links', 'Links');
++    section = make_section('links', 'Odkazy');
+     root.append(section);
+ 
+     options = document.createElement('ul');
+@@ -457,7 +558,7 @@
+     let e = document.createElement('a');
+     e.href = 'https://transmissionbt.com/';
+     e.tabindex = '0';
+-    e.textContent = 'Homepage';
++    e.textContent = 'Domovská stránka';
+     let li = document.createElement('li');
+     li.append(e);
+     options.append(li);
+@@ -465,7 +566,7 @@
+     e = document.createElement('a');
+     e.href = 'https://transmissionbt.com/donate/';
+     e.tabindex = '0';
+-    e.textContent = 'Tip Jar';
++    e.textContent = 'Podpořit vývoj';
+     li = document.createElement('li');
+     li.append(e);
+     options.append(li);
+@@ -473,7 +574,7 @@
+     e = document.createElement('a');
+     e.href = 'https://github.com/transmission/transmission/';
+     e.tabindex = '0';
+-    e.textContent = 'Source Code';
++    e.textContent = 'Zdrojový kód';
+     li = document.createElement('li');
+     li.append(e);
+     options.append(li);
+diff -ruN trans-orig/transmission-4.0.6/web/src/prefs-dialog.js transmission-4.0.6/web/src/prefs-dialog.js
+--- a/web/src/prefs-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/prefs-dialog.js	2027-01-02 15:01:36.013361695 +0100
+@@ -25,16 +25,16 @@
+ 
+   static _initDayDropDown(e) {
+     const options = [
+-      ['Everyday', '127'],
+-      ['Weekdays', '62'],
+-      ['Weekends', '65'],
+-      ['Sunday', '1'],
+-      ['Monday', '2'],
+-      ['Tuesday', '4'],
+-      ['Wednesday', '8'],
+-      ['Thursday', '16'],
+-      ['Friday', '32'],
+-      ['Saturday', '64'],
++      ['Každý den', '127'],
++      ['Všední dny', '62'],
++      ['Víkendy', '65'],
++      ['Neděle', '1'],
++      ['Pondělí', '2'],
++      ['Úterý', '4'],
++      ['Středa', '8'],
++      ['Čtvrtek', '16'],
++      ['Pátek', '32'],
++      ['Sobota', '64'],
+     ];
+     for (let index = 0; options[index]; ++index) {
+       const [text, value] = options[index];
+@@ -45,7 +45,7 @@
+   _checkPort() {
+     const element = this.elements.network.port_status_label;
+     delete element.dataset.open;
+-    setTextContent(element, 'Checking...');
++    setTextContent(element, 'Zjišťování…');
+     this.remote.checkPort(this._onPortChecked, this);
+   }
+ 
+@@ -53,13 +53,13 @@
+     const element = this.elements.network.port_status_label;
+     const is_open = response.arguments['port-is-open'];
+     element.dataset.open = is_open;
+-    setTextContent(element, is_open ? 'Open' : 'Closed');
++    setTextContent(element, is_open ? 'Otevřeno' : 'Zavřeno');
+   }
+ 
+   _setBlocklistButtonEnabled(b) {
+     const e = this.elements.peers.blocklist_update_button;
+     setEnabled(e, b);
+-    e.value = b ? 'Update' : 'Updating...';
++    e.value = b ? 'Aktualizovat' : 'Aktualizace…';
+   }
+ 
+   static _getValue(e) {
+@@ -121,8 +121,8 @@
+       )) {
+         if (key === 'blocklist-size') {
+           const n = Formatter.number(value);
+-          element.innerHTML = `Blocklist has <span class="blocklist-size-number">${n}</span> rules`;
+-          setTextContent(this.elements.peers.blocklist_update_button, 'Update');
++          element.innerHTML = `Počet pravidel blocklistu: <span class="blocklist-size-number">${n}</span>`;
++          setTextContent(this.elements.peers.blocklist_update_button, 'Aktualizovat');
+         } else {
+           switch (element.type) {
+             case 'checkbox':
+@@ -206,21 +206,21 @@
+     button.removeAttribute('title');
+ 
+     if (PrefsDialog._getProtocolHandlerRegistered()) {
+-      button.textContent = 'Remove Browser Handler';
++      button.textContent = 'Odebrat obsluhu v prohlížeči';
+       if (!('unregisterProtocolHandler' in navigator)) {
+         button.setAttribute(
+           'title',
+-          'Your browser does not support removing protocol handlers. This button only allows you to re-register a handler.'
++          'Váš prohlížeč nepodporuje odebrání obsluhy protokolu. Toto tlačítko umožní jen obsluhu znovu zaregistrovat.'
+         );
+       }
+     } else {
+-      button.textContent = 'Add Browser Handler';
++      button.textContent = 'Přidat obsluhu v prohlížeči';
+       button.removeAttribute('title');
+       if (!('registerProtocolHandler' in navigator)) {
+         button.setAttribute('disabled', true);
+         button.setAttribute(
+           'title',
+-          'Your browser does not support protocol handlers'
++          'Váš prohlížeč nepodporuje obsluhu protokolů'
+         );
+       }
+     }
+@@ -237,7 +237,7 @@
+       navigator.registerProtocolHandler(
+         'magnet',
+         handlerUrl.toString(),
+-        'Transmission Web'
++        'DeckTorrent Web'
+       );
+       localStorage.setItem('protocol-handler-registered', 'true');
+       PrefsDialog._updateProtocolHandlerButton(button);
+@@ -249,12 +249,12 @@
+     root.classList.add('prefs-torrents-page');
+ 
+     let label = document.createElement('div');
+-    label.textContent = 'Downloading';
++    label.textContent = 'Stahování';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Download to:';
++    label.textContent = 'Stahovat do:';
+     root.append(label);
+ 
+     let input = document.createElement('input');
+@@ -267,10 +267,10 @@
+ 
+     let cal = PrefsDialog._createCheckAndLabel(
+       'incomplete-dir-div',
+-      'Use temporary folder:'
++      'Použít dočasnou složku:'
+     );
+     cal.check.title =
+-      'Separate folder to temporarily store downloads until they are complete.';
++      'Samostatná složka pro dočasné ukládání stahování, dokud nebudou dokončená.';
+     cal.check.dataset.key = 'incomplete-dir-enabled';
+     cal.label.title = cal.check.title;
+     root.append(cal.root);
+@@ -283,14 +283,14 @@
+     PrefsDialog._enableIfChecked(input, cal.check);
+     const incomplete_dir_input = input;
+ 
+-    cal = PrefsDialog._createCheckAndLabel('autostart-div', 'Start when added');
++    cal = PrefsDialog._createCheckAndLabel('autostart-div', 'Spustit po přidání');
+     cal.check.dataset.key = 'start-added-torrents';
+     root.append(cal.root);
+     const autostart_check = cal.check;
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'suffix-div',
+-      `Append "part" to incomplete files' names`
++      `Přidávat k neúplným souborům příponu „part“`
+     );
+     cal.check.dataset.key = 'rename-partial-files';
+     root.append(cal.root);
+@@ -298,7 +298,7 @@
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'download-queue-div',
+-      'Download queue size:'
++      'Velikost fronty stahování:'
+     );
+     cal.check.dataset.key = 'download-queue-enabled';
+     root.append(cal.root);
+@@ -312,13 +312,13 @@
+     const download_queue_input = input;
+ 
+     label = document.createElement('div');
+-    label.textContent = 'Seeding';
++    label.textContent = 'Seedování';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'stop-ratio-div',
+-      'Stop seeding at ratio:'
++      'Zastavit seedování při poměru:'
+     );
+     cal.check.dataset.key = 'seedRatioLimited';
+     root.append(cal.root);
+@@ -335,7 +335,7 @@
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'stop-idle-div',
+-      'Stop seeding if idle for N mins:'
++      'Zastavit seedování po nečinnosti (min):'
+     );
+     cal.check.dataset.key = 'idle-seeding-limit-enabled';
+     root.append(cal.root);
+@@ -351,7 +351,7 @@
+     const stop_idle_input = input;
+ 
+     label = document.createElement('div');
+-    label.textContent = 'Magnet Protocol Handler';
++    label.textContent = 'Obsluha magnet odkazů';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+@@ -383,13 +383,13 @@
+     root.classList.add('prefs-speed-page');
+ 
+     let label = document.createElement('div');
+-    label.textContent = 'Speed Limits';
++    label.textContent = 'Rychlostní limity';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     let cal = PrefsDialog._createCheckAndLabel(
+       'upload-speed-div',
+-      'Upload (kB/s):'
++      'Odesílání (kB/s):'
+     );
+     cal.check.dataset.key = 'speed-limit-up-enabled';
+     root.append(cal.root);
+@@ -404,7 +404,7 @@
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'download-speed-div',
+-      'Download (kB/s):'
++      'Stahování (kB/s):'
+     );
+     cal.check.dataset.key = 'speed-limit-down-enabled';
+     root.append(cal.root);
+@@ -418,18 +418,18 @@
+     const download_speed_input = input;
+ 
+     label = document.createElement('div');
+-    label.textContent = 'Alternative Speed Limits';
++    label.textContent = 'Limity pomalého profilu (alternativní)';
+     label.classList.add('section-label', 'alt-speed-section-label');
+     root.append(label);
+ 
+     label = document.createElement('div');
+     label.textContent =
+-      'Override normal speed limits manually or at scheduled times';
++      'Nahradí běžné rychlostní limity ručně nebo podle plánu';
+     label.classList.add('alt-speed-label');
+     root.append(label);
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Upload (kB/s):';
++    label.textContent = 'Odesílání (kB/s):';
+     root.append(label);
+ 
+     input = document.createElement('input');
+@@ -441,7 +441,7 @@
+     const alt_upload_speed_input = input;
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Download (kB/s):';
++    label.textContent = 'Stahování (kB/s):';
+     root.append(label);
+ 
+     input = document.createElement('input');
+@@ -452,13 +452,13 @@
+     root.append(input);
+     const alt_download_speed_input = input;
+ 
+-    cal = PrefsDialog._createCheckAndLabel('alt-times-div', 'Scheduled times');
++    cal = PrefsDialog._createCheckAndLabel('alt-times-div', 'Plánované časy');
+     cal.check.dataset.key = 'alt-speed-time-enabled';
+     root.append(cal.root);
+     const alt_times_check = cal.check;
+ 
+     label = document.createElement('label');
+-    label.textContent = 'From:';
++    label.textContent = 'Od:';
+     PrefsDialog._enableIfChecked(label, cal.check);
+     root.append(label);
+ 
+@@ -472,7 +472,7 @@
+     const alt_from_select = select;
+ 
+     label = document.createElement('label');
+-    label.textContent = 'To:';
++    label.textContent = 'Do:';
+     PrefsDialog._enableIfChecked(label, cal.check);
+     root.append(label);
+ 
+@@ -486,7 +486,7 @@
+     const alt_to_select = select;
+ 
+     label = document.createElement('label');
+-    label.textContent = 'On days:';
++    label.textContent = 'Ve dny:';
+     PrefsDialog._enableIfChecked(label, cal.check);
+     root.append(label);
+ 
+@@ -519,12 +519,12 @@
+     root.classList.add('prefs-peers-page');
+ 
+     let label = document.createElement('div');
+-    label.textContent = 'Connections';
++    label.textContent = 'Připojení';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Max peers per torrent:';
++    label.textContent = 'Max. peerů na torrent:';
+     root.append(label);
+ 
+     let input = document.createElement('input');
+@@ -536,7 +536,7 @@
+     const max_peers_per_torrent_input = input;
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Max peers overall:';
++    label.textContent = 'Max. peerů celkem:';
+     root.append(label);
+ 
+     input = document.createElement('input');
+@@ -548,29 +548,29 @@
+     const max_peers_overall_input = input;
+ 
+     label = document.createElement('div');
+-    label.textContent = 'Options';
++    label.textContent = 'Možnosti';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Encryption mode:';
++    label.textContent = 'Režim šifrování:';
+     root.append(label);
+ 
+     const select = document.createElement('select');
+     select.id = makeUUID();
+     select.dataset.key = 'encryption';
+-    select.options[0] = new Option('Prefer encryption', 'preferred');
+-    select.options[1] = new Option('Allow encryption', 'tolerated');
+-    select.options[2] = new Option('Require encryption', 'required');
++    select.options[0] = new Option('Preferovat šifrování', 'preferred');
++    select.options[1] = new Option('Povolit šifrování', 'tolerated');
++    select.options[2] = new Option('Vyžadovat šifrování', 'required');
+     root.append(select);
+     const encryption_select = select;
+ 
+     let cal = PrefsDialog._createCheckAndLabel(
+       'use-pex-div',
+-      'Use PEX to find more peers'
++      'Použít PEX k hledání dalších peerů'
+     );
+     cal.check.title =
+-      "PEX is a tool for exchanging peer lists with the peers you're connected to.";
++      'PEX slouží k výměně seznamů peerů s peery, ke kterým jste připojeni.';
+     cal.check.dataset.key = 'pex-enabled';
+     cal.label.title = cal.check.title;
+     root.append(cal.root);
+@@ -578,9 +578,9 @@
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'use-dht-div',
+-      'Use DHT to find more peers'
++      'Použít DHT k hledání dalších peerů'
+     );
+-    cal.check.title = 'DHT is a tool for finding peers without a tracker.';
++    cal.check.title = 'DHT slouží k hledání peerů bez trackeru.';
+     cal.check.dataset.key = 'dht-enabled';
+     cal.label.title = cal.check.title;
+     root.append(cal.root);
+@@ -588,9 +588,9 @@
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'use-lpd-div',
+-      'Use LPD to find more peers'
++      'Použít LPD k hledání dalších peerů'
+     );
+-    cal.check.title = 'LPD is a tool for finding peers on your local network.';
++    cal.check.title = 'LPD slouží k hledání peerů v místní síti.';
+     cal.check.dataset.key = 'lpd-enabled';
+     cal.label.title = cal.check.title;
+     root.append(cal.root);
+@@ -603,7 +603,7 @@
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'blocklist-enabled-div',
+-      'Enable blocklist:'
++      'Zapnout blocklist:'
+     );
+     cal.check.dataset.key = 'blocklist-enabled';
+     root.append(cal.root);
+@@ -618,7 +618,7 @@
+     const blocklist_url_input = input;
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Blocklist has {n} rules';
++    label.textContent = 'Počet pravidel blocklistu: {n}';
+     label.dataset.key = 'blocklist-size';
+     label.classList.add('blocklist-size-label');
+     PrefsDialog._enableIfChecked(label, cal.check);
+@@ -626,7 +626,7 @@
+ 
+     const button = document.createElement('button');
+     button.classList.add('blocklist-update-button');
+-    button.textContent = 'Update';
++    button.textContent = 'Aktualizovat';
+     root.append(button);
+     PrefsDialog._enableIfChecked(button, cal.check);
+     const blocklist_update_button = button;
+@@ -650,12 +650,12 @@
+     root.classList.add('prefs-network-page');
+ 
+     let label = document.createElement('div');
+-    label.textContent = 'Listening Port';
++    label.textContent = 'Naslouchající port';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     label = document.createElement('label');
+-    label.textContent = 'Peer listening port:';
++    label.textContent = 'Port pro peery:';
+     root.append(label);
+ 
+     const input = document.createElement('input');
+@@ -669,7 +669,7 @@
+     const port_status_div = document.createElement('div');
+     port_status_div.classList.add('port-status');
+     label = document.createElement('label');
+-    label.textContent = 'Port is';
++    label.textContent = 'Port je';
+     port_status_div.append(label);
+     const port_status_label = document.createElement('label');
+     port_status_label.textContent = '?';
+@@ -679,7 +679,7 @@
+ 
+     let cal = PrefsDialog._createCheckAndLabel(
+       'randomize-port',
+-      'Randomize port on launch'
++      'Náhodný port při spuštění'
+     );
+     cal.check.dataset.key = 'peer-port-random-on-start';
+     root.append(cal.root);
+@@ -687,34 +687,34 @@
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'port-forwarding',
+-      'Use port forwarding from my router'
++      'Použít přesměrování portu z routeru'
+     );
+     cal.check.dataset.key = 'port-forwarding-enabled';
+     root.append(cal.root);
+     const port_forwarding_check = cal.check;
+ 
+     label = document.createElement('div');
+-    label.textContent = 'Options';
++    label.textContent = 'Možnosti';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     cal = PrefsDialog._createCheckAndLabel(
+       'utp-enabled',
+-      'Enable uTP for peer communication'
++      'Zapnout uTP pro komunikaci s peery'
+     );
+     cal.check.dataset.key = 'utp-enabled';
+     root.append(cal.root);
+     const utp_check = cal.check;
+ 
+     label = document.createElement('div');
+-    label.textContent = 'Default Public Trackers';
++    label.textContent = 'Výchozí veřejné trackery';
+     label.classList.add('section-label');
+     root.append(label);
+ 
+     const tracker_labels = [
+-      'Trackers to use on all public torrents.',
+-      'To add a backup URL, add it on the next line after a primary URL.',
+-      'To add a new primary URL, add it after a blank line.',
++      'Trackery pro všechny veřejné torrenty.',
++      'Záložní URL přidejte na další řádek za hlavní URL.',
++      'Novou hlavní URL přidejte za prázdný řádek.',
+     ];
+     for (const text of tracker_labels) {
+       label = document.createElement('label');
+@@ -750,10 +750,10 @@
+     };
+ 
+     const elements = createTextualTabsContainer('prefs-dialog', [
+-      ['prefs-tab-torrent', pages.torrents.root, 'Torrents'],
+-      ['prefs-tab-speed', pages.speed.root, 'Speed'],
+-      ['prefs-tab-peers', pages.peers.root, 'Peers'],
+-      ['prefs-tab-network', pages.network.root, 'Network'],
++      ['prefs-tab-torrent', pages.torrents.root, 'Torrenty'],
++      ['prefs-tab-speed', pages.speed.root, 'Rychlost'],
++      ['prefs-tab-peers', pages.peers.root, 'Peery'],
++      ['prefs-tab-network', pages.network.root, 'Síť'],
+     ]);
+ 
+     return { ...elements, ...pages };
+@@ -772,7 +772,7 @@
+     this.elements.peers.blocklist_update_button.addEventListener(
+       'click',
+       (event_) => {
+-        setTextContent(event_.target, 'Updating blocklist...');
++        setTextContent(event_.target, 'Aktualizace blocklistu…');
+         this.remote.updateBlocklist();
+         this._setBlocklistButtonEnabled(false);
+       }
+diff -ruN trans-orig/transmission-4.0.6/web/src/remote.js transmission-4.0.6/web/src/remote.js
+--- a/web/src/remote.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/remote.js	2027-01-02 15:01:36.013508686 +0100
+@@ -68,9 +68,9 @@
+         this._controller.togglePeriodicSessionRefresh(false);
+         this._controller.setCurrentPopup(
+           new AlertDialog({
+-            heading: 'Connection failed',
++            heading: 'Připojení selhalo',
+             message:
+-              'Could not connect to the server. You may need to reload the page to reconnect.',
++              'Nepodařilo se připojit k serveru. Pro obnovení připojení možná budete muset stránku znovu načíst.',
+           })
+         );
+       });
+diff -ruN trans-orig/transmission-4.0.6/web/src/remove-dialog.js transmission-4.0.6/web/src/remove-dialog.js
+--- a/web/src/remove-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/remove-dialog.js	2027-01-02 15:01:36.013617788 +0100
+@@ -49,7 +49,7 @@
+     const elements = createDialogContainer('remove-dialog');
+     elements.heading.textContent = heading;
+     elements.message.textContent = message;
+-    elements.confirm.textContent = trash ? 'Trash' : 'Remove';
++    elements.confirm.textContent = trash ? 'Smazat data' : 'Odstranit';
+     return elements;
+   }
+ 
+@@ -59,21 +59,21 @@
+     const { torrents, trash } = options;
+     const [torrent] = torrents;
+     if (trash && torrents.length === 1) {
+-      heading = `Remove ${torrent.getName()} and delete data?`;
++      heading = `Odstranit ${torrent.getName()} a smazat data?`;
+       message =
+-        'All data downloaded for this torrent will be deleted. Are you sure you want to remove it?';
++        'Všechna data stažená pro tento torrent budou smazána. Opravdu ho chcete odstranit?';
+     } else if (trash) {
+-      heading = `Remove ${torrents.length} transfers and delete data?`;
++      heading = `Odstranit vybrané přenosy (${torrents.length}) a smazat data?`;
+       message =
+-        'All data downloaded for these torrents will be deleted. Are you sure you want to remove them?';
++        'Všechna data stažená pro tyto torrenty budou smazána. Opravdu je chcete odstranit?';
+     } else if (torrents.length === 1) {
+-      heading = `Remove ${torrent.getName()}?`;
++      heading = `Odstranit ${torrent.getName()}?`;
+       message =
+-        'Once removed, continuing the transfer will require the torrent file. Are you sure you want to remove it?';
++        'Po odstranění budete pro pokračování přenosu potřebovat soubor torrentu. Opravdu ho chcete odstranit?';
+     } else {
+-      heading = `Remove ${torrents.length} transfers?`;
++      heading = `Odstranit vybrané přenosy (${torrents.length})?`;
+       message =
+-        'Once removed, continuing the transfers will require the torrent files. Are you sure you want to remove them?';
++        'Po odstranění budete pro pokračování přenosů potřebovat soubory torrentů. Opravdu je chcete odstranit?';
+     }
+     return { heading, message };
+   }
+diff -ruN trans-orig/transmission-4.0.6/web/src/rename-dialog.js transmission-4.0.6/web/src/rename-dialog.js
+--- a/web/src/rename-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/rename-dialog.js	2027-01-02 15:01:36.013702323 +0100
+@@ -64,13 +64,13 @@
+ 
+   static _create() {
+     const elements = createDialogContainer('rename-dialog');
+-    elements.root.setAttribute('aria-label', 'Rename Torrent');
+-    elements.heading.textContent = 'Enter new name:';
+-    elements.confirm.textContent = 'Rename';
++    elements.root.setAttribute('aria-label', 'Přejmenovat torrent');
++    elements.heading.textContent = 'Zadejte nový název:';
++    elements.confirm.textContent = 'Přejmenovat';
+ 
+     const label = document.createElement('label');
+     label.setAttribute('for', 'torrent-rename-name');
+-    label.textContent = 'Enter new name:';
++    label.textContent = 'Zadejte nový název:';
+     elements.workarea.append(label);
+ 
+     const entry = document.createElement('input');
+diff -ruN trans-orig/transmission-4.0.6/web/src/shortcuts-dialog.js transmission-4.0.6/web/src/shortcuts-dialog.js
+--- a/web/src/shortcuts-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/shortcuts-dialog.js	2027-01-02 15:02:35.572522975 +0100
+@@ -27,7 +27,7 @@
+ 
+   static _create(action_manager) {
+     const elements = createDialogContainer('shortcuts-dialog');
+-    elements.root.setAttribute('aria-label', 'Keyboard Shortcuts');
++    elements.root.setAttribute('aria-label', 'Klávesové zkratky');
+ 
+     const table = document.createElement('table');
+     const thead = document.createElement('thead');
+@@ -37,11 +37,11 @@
+     thead.append(tr);
+ 
+     let th = document.createElement('th');
+-    th.textContent = 'Key';
++    th.textContent = 'Klávesa';
+     tr.append(th);
+ 
+     th = document.createElement('th');
+-    th.textContent = 'Action';
++    th.textContent = 'Akce';
+     tr.append(th);
+ 
+     const tbody = document.createElement('tbody');
+@@ -68,10 +68,8 @@
+       tr.append(td);
+     }
+ 
+-    elements.heading.textContent = 'Transmission';
+-    elements.dismiss.textContent = 'Close';
+-
+-    elements.heading.textContent = 'Keyboard shortcuts';
++    elements.heading.textContent = 'Klávesové zkratky';
++    elements.dismiss.textContent = 'Zavřít';
+     elements.message.append(table);
+     elements.confirm.remove();
+     delete elements.confirm;
+diff -ruN trans-orig/transmission-4.0.6/web/src/statistics-dialog.js transmission-4.0.6/web/src/statistics-dialog.js
+--- a/web/src/statistics-dialog.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/statistics-dialog.js	2027-01-02 15:01:36.013886602 +0100
+@@ -70,15 +70,15 @@
+     const elements = createDialogContainer('statistics-dialog');
+     const { confirm, dismiss, heading, root, workarea } = elements;
+     confirm.remove();
+-    dismiss.textContent = 'Close';
++    dismiss.textContent = 'Zavřít';
+     delete elements.confirm;
+ 
+-    const heading_text = 'Statistics';
++    const heading_text = 'Statistiky';
+     root.setAttribute('aria-label', heading_text);
+     heading.textContent = heading_text;
+ 
+-    const labels = ['Uploaded:', 'Downloaded:', 'Ratio:', 'Running time:'];
+-    let section = createInfoSection('Current session', labels);
++    const labels = ['Odesláno:', 'Staženo:', 'Poměr:', 'Doba běhu:'];
++    let section = createInfoSection('Aktuální relace', labels);
+     const [sup, sdown, sratio, stime] = section.children;
+     const session = (elements.session = {});
+     session.up = sup;
+@@ -87,7 +87,7 @@
+     session.time = stime;
+     workarea.append(section.root);
+ 
+-    section = createInfoSection('Total', labels);
++    section = createInfoSection('Celkem', labels);
+     const [tup, tdown, tratio, ttime] = section.children;
+     const total = (elements.total = {});
+     total.up = tup;
+diff -ruN trans-orig/transmission-4.0.6/web/src/torrent.js transmission-4.0.6/web/src/torrent.js
+--- a/web/src/torrent.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/torrent.js	2027-01-02 15:01:36.014241031 +0100
+@@ -179,7 +179,7 @@
+     return this.fields.metadataPercentComplete;
+   }
+   getName() {
+-    return this.fields.name || 'Unknown';
++    return this.fields.name || 'Neznámé';
+   }
+   getPeers() {
+     return this.fields.peers || [];
+@@ -288,23 +288,23 @@
+   getStateString() {
+     switch (this.getStatus()) {
+       case Torrent._StatusStopped:
+-        return this.isFinished() ? 'Seeding complete' : 'Paused';
++        return this.isFinished() ? 'Seedování dokončeno' : 'Pozastaveno';
+       case Torrent._StatusCheckWait:
+-        return 'Queued for verification';
++        return 'Čeká na ověření';
+       case Torrent._StatusCheck:
+-        return 'Verifying local data';
++        return 'Ověřování místních dat';
+       case Torrent._StatusDownloadWait:
+-        return 'Queued for download';
++        return 'Čeká na stažení';
+       case Torrent._StatusDownload:
+-        return 'Downloading';
++        return 'Stahování';
+       case Torrent._StatusSeedWait:
+-        return 'Queued for seeding';
++        return 'Čeká na seedování';
+       case Torrent._StatusSeed:
+-        return 'Seeding';
++        return 'Seedování';
+       case null:
+-        return 'Unknown';
++        return 'Neznámé';
+       default:
+-        return 'Error';
++        return 'Chyba';
+     }
+   }
+   seedRatioLimit(controller) {
+@@ -321,11 +321,11 @@
+     const string = this.getErrorString();
+     switch (this.getError()) {
+       case Torrent._ErrTrackerWarning:
+-        return `Tracker returned a warning: ${string}`;
++        return `Tracker vrátil upozornění: ${string}`;
+       case Torrent._ErrTrackerError:
+-        return `Tracker returned an error: ${string}`;
++        return `Tracker vrátil chybu: ${string}`;
+       case Torrent._ErrLocalError:
+-        return `Error: ${string}`;
++        return `Chyba: ${string}`;
+       default:
+         return null;
+     }
+diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.6/web/src/torrent-row.js
+--- a/web/src/torrent-row.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/torrent-row.js	2027-01-02 15:01:36.015032313 +0100
+@@ -16,7 +16,7 @@
+     if (eta < 0 || eta >= 999 * 60 * 60) {
+       return '';
+     }
+-    return `ETA: ${Formatter.timeInterval(eta)}`;
++    return `Zbývá: ${Formatter.timeInterval(eta)}`;
+   },
+   formatLabels: (t) => {
+     if (t.getLabels().length > 0) {
+@@ -86,36 +86,36 @@
+       const webseed_count = t.getWebseedsSendingToUs();
+ 
+       if (webseed_count && peer_count) {
+-        // Downloading from 2 of 3 peer(s) and 2 webseed(s)
++        // Stahování od 2 z 3 peerů a 2 web seedů
+         return [
+-          'Downloading from',
++          'Stahování od',
+           t.getPeersSendingToUs(),
+-          'of',
+-          fmt.countString('peer', 'peers', peer_count),
+-          'and',
+-          fmt.countString('web seed', 'web seeds', webseed_count),
++          'z',
++          fmt.countString(peer_count, 'peer', 'peery', 'peerů'),
++          'a',
++          fmt.countString(webseed_count, 'web seed', 'web seedy', 'web seedů'),
+           '–',
+           TorrentRendererHelper.formatDL(t),
+           TorrentRendererHelper.formatUL(t),
+         ].join(' ');
+       }
+       if (webseed_count) {
+-        // Downloading from 2 webseed(s)
++        // Stahování od 2 web seedů
+         return [
+-          'Downloading from',
+-          fmt.countString('web seed', 'web seeds', webseed_count),
++          'Stahování od',
++          fmt.countString(webseed_count, 'web seed', 'web seedy', 'web seedů'),
+           '–',
+           TorrentRendererHelper.formatDL(t),
+           TorrentRendererHelper.formatUL(t),
+         ].join(' ');
+       }
+ 
+-      // Downloading from 2 of 3 peer(s)
++      // Stahování od 2 z 3 peerů
+       return [
+-        'Downloading from',
++        'Stahování od',
+         t.getPeersSendingToUs(),
+-        'of',
+-        fmt.countString('peer', 'peers', peer_count),
++        'z',
++        fmt.countString(peer_count, 'peer', 'peery', 'peerů'),
+         '–',
+         TorrentRendererHelper.formatDL(t),
+         TorrentRendererHelper.formatUL(t),
+@@ -124,20 +124,20 @@
+ 
+     if (t.isSeeding()) {
+       return [
+-        'Seeding to',
++        'Seedování pro',
+         t.getPeersGettingFromUs(),
+-        'of',
+-        fmt.countString('peer', 'peers', t.getPeersConnected()),
+-        '-',
++        'z',
++        fmt.countString(t.getPeersConnected(), 'peer', 'peery', 'peerů'),
++        '–',
+         TorrentRendererHelper.formatUL(t),
+       ].join(' ');
+     }
+ 
+     if (t.isChecking()) {
+       return [
+-        'Verifying local data (',
++        'Ověřování místních dat (',
+         Formatter.percentString(100 * t.getRecheckProgress()),
+-        '% tested)',
++        ' % ověřeno)',
+       ].join('');
+     }
+ 
+@@ -146,15 +146,14 @@
+ 
+   static getProgressDetails(controller, t) {
+     if (t.needsMetaData()) {
+-      let MetaDataStatus = 'retrieving';
+-      if (t.isStopped()) {
+-        MetaDataStatus = 'needs';
+-      }
++      const metaDataStatus = t.isStopped()
++        ? 'čeká na metadata'
++        : 'získávání metadat';
+       const percent = 100 * t.getMetadataPercentComplete();
+       return [
+-        `Magnetized transfer - ${MetaDataStatus} metadata (`,
++        `Přenos z magnetu – ${metaDataStatus} (`,
+         Formatter.percentString(percent),
+-        '%)',
++        ' %)',
+       ].join('');
+     }
+ 
+@@ -165,24 +164,24 @@
+ 
+     if (is_done) {
+       if (totalSize === sizeWhenDone) {
+-        // seed: '698.05 MiB'
++        // seed: '698,05 MB'
+         c.push(Formatter.size(totalSize));
+       } else {
+-        // partial seed: '127.21 MiB of 698.05 MiB (18.2%)'
++        // partial seed: '127,21 MB z 698,05 MB (18,2 %)'
+         c.push(
+           Formatter.size(sizeWhenDone),
+-          ' of ',
++          ' z ',
+           Formatter.size(t.getTotalSize()),
+           ' (',
+           t.getPercentDoneStr(),
+-          '%)'
++          ' %)'
+         );
+       }
+-      // append UL stats: ', uploaded 8.59 GiB (Ratio: 12.3)'
++      // append UL stats: ', odesláno 8,59 GB (poměr 12,3)'
+       c.push(
+-        ', uploaded ',
++        ', odesláno ',
+         Formatter.size(t.getUploadedEver()),
+-        ' (Ratio ',
++        ' (poměr ',
+         Formatter.ratioString(t.getUploadRatio()),
+         ')'
+       );
+@@ -190,22 +189,22 @@
+       // not done yet
+       c.push(
+         Formatter.size(sizeWhenDone - t.getLeftUntilDone()),
+-        ' of ',
++        ' z ',
+         Formatter.size(sizeWhenDone),
+         ' (',
+         t.getPercentDoneStr(),
+-        '%)'
++        ' %)'
+       );
+     }
+ 
+     // maybe append eta
+     if (!t.isStopped() && (!is_done || t.seedRatioLimit(controller) > 0)) {
+-      c.push(' - ');
++      c.push(' – ');
+       const eta = t.getETA();
+       if (eta < 0 || eta >= 999 * 60 * 60 /* arbitrary */) {
+-        c.push('remaining time unknown');
++        c.push('zbývající čas neznámý');
+       } else {
+-        c.push(Formatter.timeInterval(t.getETA()), ' remaining');
++        c.push('zbývá ', Formatter.timeInterval(t.getETA()));
+       }
+     }
+ 
+@@ -241,7 +240,7 @@
+ 
+     // pause/resume button
+     e = root._toggle_running_button;
+-    e.alt = is_stopped ? 'Resume' : 'Pause';
++    e.alt = is_stopped ? 'Pokračovat' : 'Pozastavit';
+     e.dataset.action = is_stopped ? 'resume' : 'pause';
+   }
+ 
+@@ -311,7 +310,7 @@
+       const have_up = t.getUploadSpeed() > 0;
+ 
+       if (!have_up && !have_dn) {
+-        return 'Idle';
++        return 'Nečinné';
+       }
+ 
+       const s = [`${TorrentRendererHelper.formatETA(t)} `];
+@@ -324,7 +323,7 @@
+       return s.join(' ');
+     }
+     if (t.isSeeding()) {
+-      return `Ratio: ${Formatter.ratioString(
++      return `Poměr: ${Formatter.ratioString(
+         t.getUploadRatio()
+       )}, ${TorrentRendererHelper.formatUL(t)}`;
+     }
+diff -ruN trans-orig/transmission-4.0.6/web/src/transmission.js transmission-4.0.6/web/src/transmission.js
+--- a/web/src/transmission.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/transmission.js	2027-01-02 15:01:36.014543646 +0100
+@@ -870,7 +870,7 @@
+       (accumulator, tor) => accumulator + tor.getDownloadSpeed(),
+       0
+     );
+-    const string = fmt.countString('Transfer', 'Transfers', this._rows.length);
++    const string = fmt.countString(this._rows.length, 'přenos', 'přenosy', 'přenosů');
+ 
+     setTextContent(document.querySelector('#speed-up-label'), fmt.speedBps(u));
+     setTextContent(document.querySelector('#speed-dn-label'), fmt.speedBps(d));
+@@ -892,8 +892,8 @@
+     // build the new html
+     let string = '';
+     string += this.filterTracker
+-      ? '<option value="all">All</option>'
+-      : '<option value="all" selected="selected">All</option>';
++      ? '<option value="all">Vše</option>'
++      : '<option value="all" selected="selected">Vše</option>';
+     for (const sitename of sitenames) {
+       string += `<option value="${sitename}"`;
+       if (sitename === this.filterTracker) {
+diff -ruN trans-orig/transmission-4.0.6/web/src/utils.js transmission-4.0.6/web/src/utils.js
+--- a/web/src/utils.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/src/utils.js	2027-01-02 15:01:36.014335233 +0100
+@@ -168,7 +168,7 @@
+ 
+   const dismiss = document.createElement('button');
+   dismiss.classList.add('dialog-dismiss-button');
+-  dismiss.textContent = 'Cancel';
++  dismiss.textContent = 'Zrušit';
+   buttons.append(dismiss);
+ 
+   const confirm = document.createElement('button');
+--- a/web/assets/css/transmission-app.scss	2024-05-29 03:23:51.000000000 +0200
++++ b/web/assets/css/transmission-app.scss	2027-01-02 15:00:44.074386760 +0100
+@@ -1349,7 +1349,9 @@
+   #speed-options {
+     display: flex;
+     flex-direction: column;
++    min-width: 250px;
+ 
++    > .speed-row,
+     > .speed-up,
+     > .speed-down {
+       align-items: center;
+@@ -1358,20 +1360,40 @@
+       padding: 4px 0;
+ 
+       > label {
+-        overflow: hidden;
+-        width: 80px;
++        flex: 1 1 auto;
++        overflow: visible;
++        padding-right: 8px;
++        width: auto;
++      }
++
++      > input {
++        background: var(--color-bg-primary);
++        border: 1px solid var(--color-border);
++        border-radius: 4px;
++        box-sizing: border-box;
++        color: var(--color-fg-primary);
++        flex: 0 0 74px;
++        font: inherit;
++        padding: 3px 5px;
++        width: 74px;
+       }
+     }
+ 
++    > .alt-speed-row {
++      font-size: 0.9em;
++      padding-left: 22px;
++    }
++
+     .alt-speed {
++      align-items: center;
+       display: grid;
+       grid-column-gap: 5px;
+-      grid-row-gap: 5px;
++      grid-row-gap: 2px;
+       grid-template-areas:
+         'check   lb'
+         'turtle  values';
+       grid-template-columns: 22px 1fr;
+-      margin-bottom: 4px;
++      margin: 8px 0 2px;
+     }
+ 
+     #alt-speed-check {
+--- a/web/public_html/index.html	2024-05-29 03:23:51.000000000 +0200
++++ b/web/public_html/index.html	2027-01-02 15:01:36.010062240 +0100
+@@ -1,5 +1,5 @@
+ <!DOCTYPE html>
+-<html lang="en" xml:lang="en">
++<html lang="cs" xml:lang="cs">
+   <head>
+     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+     <meta http-equiv="X-UA-Compatible" content="IE=8,IE=9,IE=10" />
+@@ -14,7 +14,7 @@
+     <link href="./images/favicon.png" rel="shortcut icon" />
+     <link rel="apple-touch-icon" href="./images/webclip-icon.png" />
+     <script type="text/javascript" src="./transmission-app.js"></script>
+-    <title>Transmission Web Interface</title>
++    <title>DeckTorrent – webové rozhraní</title>
+   </head>
+   <body>
+     <div id="app"></div>
+@@ -22,7 +22,7 @@
+       <header class="mainwin-toolbar" id="mainwin-toolbar">
+         <button
+           aria-keyshortcuts="Alt+O"
+-          aria-label="Open torrent"
++          aria-label="Otevřít torrent"
+           class="toolbar-button"
+           data-action="open-torrent"
+           id="toolbar-open"
+@@ -49,7 +49,7 @@
+         </button>
+         <button
+           aria-keyshortcuts="Alt+Delete"
+-          aria-label="Remove selected torrents"
++          aria-label="Odstranit vybrané torrenty"
+           class="toolbar-button"
+           data-action="remove-selected-torrents"
+           id="toolbar-remove"
+@@ -78,7 +78,7 @@
+         <div class="toolbar-separator"></div>
+         <button
+           aria-keyshortcuts="Alt+R"
+-          aria-label="Resume selected torrents"
++          aria-label="Spustit vybrané torrenty"
+           class="toolbar-button"
+           data-action="resume-selected-torrents"
+           id="toolbar-start"
+@@ -101,7 +101,7 @@
+         </button>
+         <button
+           aria-keyshortcuts="Alt+P"
+-          aria-label="Pause selected torrents"
++          aria-label="Pozastavit vybrané torrenty"
+           class="toolbar-button"
+           data-action="pause-selected-torrents"
+           id="toolbar-pause"
+@@ -126,7 +126,7 @@
+         <div class="toolbar-separator"></div>
+         <button
+           aria-keyshortcuts="Alt+I"
+-          aria-label="Toggle inspector"
++          aria-label="Zobrazit nebo skrýt inspektor"
+           class="toolbar-button"
+           data-action="show-inspector"
+           id="toolbar-inspector"
+@@ -162,7 +162,7 @@
+         <div class="toolbar-separator"></div>
+         <button
+           aria-keyshortcuts="Alt+M"
+-          aria-label="Show sidebar menu"
++          aria-label="Zobrazit nabídku"
+           class="toolbar-button"
+           data-action="show-overflow-menu"
+           id="toolbar-overflow"
+@@ -188,17 +188,17 @@
+       </header>
+ 
+       <header class="mainwin-filterbar" id="statusbar">
+-        <span>Show</span>
++        <span>Zobrazit</span>
+         <select id="filter-mode">
+-          <option value="all">All</option>
+-          <option value="active">Active</option>
+-          <option value="downloading">Downloading</option>
+-          <option value="seeding">Seeding</option>
+-          <option value="paused">Paused</option>
+-          <option value="finished">Finished</option>
++          <option value="all">Vše</option>
++          <option value="active">Aktivní</option>
++          <option value="downloading">Stahování</option>
++          <option value="seeding">Seedování</option>
++          <option value="paused">Pozastavené</option>
++          <option value="finished">Dokončené</option>
+         </select>
+         <select id="filter-tracker"></select>
+-        <input type="search" id="torrent-search" placeholder="Filter" />
++        <input type="search" id="torrent-search" placeholder="Filtr" />
+         <span id="filter-count">&nbsp;</span>
+         <span class="flexible-space"></span>
+         <div class="speed-container">
+@@ -252,7 +252,7 @@
+         name="torrent-upload-frame"
+         id="torrent-upload-frame"
+         src="about:blank"
+-        title="Add Torrent"
++        title="Přidat torrent"
+       ></iframe>
+     </div>
+   </body>
+--- a/web/webpack.config.js	2024-05-29 03:23:51.000000000 +0200
++++ b/web/webpack.config.js	2027-01-02 15:02:12.786319025 +0100
+@@ -18,7 +18,7 @@
+       {
+         test: /\.s(a|c)ss$/,
+         use: [
+-          'style-loader', // create 'style' nodes from JS strings
++          MiniCssExtractPlugin.loader,
+           'css-loader', // translate css into commonjs
+           'sass-loader', // compile sass into css
+         ],
+@@ -44,7 +44,7 @@
+   plugins: [
+     new MiniCssExtractPlugin({
+       chunkFilename: '[id].css',
+-      filename: '[name].css',
++      filename: 'transmission-app.css',
+     }),
+     new webpack.optimize.LimitChunkCountPlugin({
+       maxChunks: 1,

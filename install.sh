@@ -202,6 +202,18 @@ else
     ok "rozbaleno do $PFX ($(du -sh "$PFX" | cut -f1))"
 fi
 
+# Vlastní české webové rozhraní (vlastní limity rychlosti + pomalý profil).
+WEBUI_SRC="$REPO/webui/public_html"
+WEBUI_DST="$PFX/share/transmission/public_html"
+if [ -d "$WEBUI_SRC" ]; then
+    mkdir -p "$PFX/share/transmission"
+    rm -rf "$WEBUI_DST"
+    cp -r "$WEBUI_SRC" "$WEBUI_DST"
+    ok "české webové rozhraní nainstalováno (vlastní limity rychlosti a pomalý profil)"
+else
+    warn "chybí $WEBUI_SRC – webové rozhraní zůstane v původním anglickém stavu"
+fi
+
 mkdir -p "$HOME/.local/bin"
 cat > "$HOME/.local/bin/transmission-remote" <<WRAP
 #!/bin/bash

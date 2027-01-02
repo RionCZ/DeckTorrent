@@ -16,6 +16,16 @@ Verze: [SemVer](https://semver.org/lang/cs/)
   instalaci oficiálního Decky Loaderu (přepínač `--install-decky`).
 - Instalátor vytvoří na ploše odkaz **DeckTorrent Web** pro otevření webového
   rozhraní; odinstalace ho uklidí.
+- České webové rozhraní Transmission 4.0.6 (`webui/public_html`, instalátor ho
+  nakopíruje do `~/.local/opt/transmission/share/transmission/public_html`) –
+  přeložená lišta, filtry, dialogy, inspektor, předvolby, statistiky i stavové
+  hlášky a české formátování čísel, dat a množného čísla.
+- V nabídce **⋮ → Rychlostní limity** webového rozhraní lze zadat vlastní
+  hodnotu limitu stahování i odesílání v kB/s (prázdné pole nebo 0 = bez limitu,
+  našeptávač předvoleb zůstal) a přímo tam nastavit i limity **pomalého
+  profilu** (alternativní/želví) včetně jeho přepínače. Stejné limity jsou
+  dostupné i v **Předvolby → Rychlost**. Opraveno tlačítko „Použít“ v dialogu
+  přesunu torrentu.
 - Barevné varování na kartě torrentu, který seeduje více než 24 hodin skutečného
   času bez toho, aby z něj někdo stahoval. Počítá se jen doba aktivního seedování
   (status 6) bez uploadu; vypnutí/spánek, pauza ani stahování z torrentu se do
