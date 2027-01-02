@@ -41,7 +41,7 @@ nainstalují dál a plugin se jen přeskočí.
 <summary>Co přesně dělá</summary>
 
 1. rozbalí Transmission 4.0.6 do `~/.local/opt/transmission` – mimo `/usr`, který SteamOS při každé aktualizaci přepíše;
-2. nainstaluje české webové rozhraní z `webui/public_html` (vlastní limity rychlosti a pomalý profil);
+2. nainstaluje české webové rozhraní z `webui/public_html` (vlastní limity rychlosti, pomalý profil a náhledy plakátů SkTorrentu);
 3. nastaví `settings.json`: RPC jen na localhost, sledovaný adresář, žádné seedování po stažení;
 4. spustí uživatelskou službu a zapne `linger`, aby stahování přežila přepínání režimů; služba před startem počká až 45 s na výchozí trasu a DNS, aby Transmission nezačal před Wi-Fi s rozbitým resolverem;
 5. nainstaluje zástupce s ikonou, vytvoří odkaz **DeckTorrent Web** na ploše a zaregistruje se pro soubory `.torrent` a odkazy `magnet:`;
@@ -62,7 +62,7 @@ Adresáře lze změnit proměnnými: `DECKTORRENT_DOWNLOADS=/run/media/mmcblk0p1
 |---|---|
 | **Herní režim** | „⋯“ → Decky → **DeckTorrent**. **A** – pozastavit/pokračovat, **Y** – vybrat / změnit soubory, **X** – menu: zkontrolovat soubory, najít zdroje, smazat |
 | **Rychlostní režim** | kliknutím na nadpis **DeckTorrent** (nebo **A** na fokusovaném nadpisu) přepnete mezi rychlými a pomalými limity; v pomalém režimu je nadpis červený |
-| **Plocha** | zástupce **DeckTorrent** v menu a odkaz **DeckTorrent Web** přímo na ploše – české webové rozhraní démona na `localhost:9091`; v nabídce **⋮ → Rychlostní limity** nastavíte vlastní rychlost i pomalý profil |
+| **Plocha** | zástupce **DeckTorrent** v menu a odkaz **DeckTorrent Web** přímo na ploše – české webové rozhraní démona na `localhost:9091`; v nabídce **⋮ → Rychlostní limity** nastavíte vlastní rychlost i pomalý profil; filmy a seriály ze SkTorrentu mají v seznamu místo obecné ikony miniaturu plakátu |
 | **Odkaz magnet** | po otevření jde rovnou do démona, neobjeví se žádné okno |
 | **Soubor .torrent** | dvojklik, nebo ho vložte do `~/Torrents` |
 | **Stahování** | `~/Downloads` |

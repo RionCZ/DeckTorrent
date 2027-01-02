@@ -1989,7 +1989,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/statistics-dialog.js transmissio
      total.up = tup;
 diff -ruN trans-orig/transmission-4.0.6/web/src/torrent.js transmission-4.0.6/web/src/torrent.js
 --- a/web/src/torrent.js	2024-05-29 03:23:51.000000000 +0200
-+++ b/web/src/torrent.js	2027-01-02 15:01:36.014241031 +0100
++++ b/web/src/torrent.js	2027-01-02 21:06:16.187294578 +0100
 @@ -179,7 +179,7 @@
      return this.fields.metadataPercentComplete;
    }
@@ -2047,10 +2047,43 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent.js transmission-4.0.6/we
        default:
          return null;
      }
+@@ -583,6 +583,7 @@
+ Torrent.Fields.Metadata = [
+   'addedDate',
+   'file-count',
++  'hashString',
+   'name',
+   'primary-mime-type',
+   'totalSize',
 diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.6/web/src/torrent-row.js
 --- a/web/src/torrent-row.js	2024-05-29 03:23:51.000000000 +0200
-+++ b/web/src/torrent-row.js	2027-01-02 15:01:36.015032313 +0100
-@@ -16,7 +16,7 @@
++++ b/web/src/torrent-row.js	2027-01-02 21:05:58.073884680 +0100
+@@ -7,6 +7,24 @@
+ import { Torrent } from './torrent.js';
+ import { setTextContent } from './utils.js';
+ 
++const SKTORRENT_PREVIEW_BASE = 'https://cdn.sktorrent.eu/obrazky/';
++const SKTORRENT_HASH_RE = /^[0-9a-f]{40}$/i;
++const SKTORRENT_TRACKER_RE = /\bsktorrent\.eu\b/i;
++
++function getSkTorrentPreviewUrl(t) {
++  const hash = String(t.getHashString() || '').trim();
++  if (!SKTORRENT_HASH_RE.test(hash)) {
++    return '';
++  }
++  const trackers = t.getTrackers();
++  const isSkTorrent =
++    Array.isArray(trackers) &&
++    trackers.some((tracker) =>
++      SKTORRENT_TRACKER_RE.test(String((tracker && tracker.announce) || ''))
++    );
++  return isSkTorrent ? `${SKTORRENT_PREVIEW_BASE}${hash.toLowerCase()}.jpg` : '';
++}
++
+ const TorrentRendererHelper = {
+   formatDL: (t) => {
+     return `▼${Formatter.speedBps(t.getDownloadSpeed())}`;
+@@ -16,7 +34,7 @@
      if (eta < 0 || eta >= 999 * 60 * 60) {
        return '';
      }
@@ -2059,7 +2092,53 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
    },
    formatLabels: (t) => {
      if (t.getLabels().length > 0) {
-@@ -86,36 +86,36 @@
+@@ -68,8 +86,45 @@
+     progressbar.className = info.classList.join(' ');
+     progressbar.style.setProperty('--progress', `${info.percent.toFixed(2)}%`);
+   },
++
++  renderPreview: (t, root) => {
++    const icon = root._icon;
++    const preview = root._preview;
++    if (!icon || !preview) {
++      return;
++    }
++    const url = getSkTorrentPreviewUrl(t);
++    if (preview.dataset.previewUrl === url) {
++      return;
++    }
++    preview.dataset.previewUrl = url;
++    icon.classList.remove('has-preview');
++    if (url) {
++      preview.src = url;
++    } else {
++      preview.removeAttribute('src');
++    }
++  },
+ };
+ 
++function createPreviewElement(icon) {
++  const preview = document.createElement('img');
++  preview.className = 'torrent-preview';
++  preview.alt = '';
++  preview.decoding = 'async';
++  preview.referrerPolicy = 'no-referrer';
++  preview.addEventListener('load', () => {
++    if (preview.dataset.previewUrl) {
++      icon.classList.add('has-preview');
++    }
++  });
++  preview.addEventListener('error', () => {
++    icon.classList.remove('has-preview');
++  });
++  icon.append(preview);
++  return preview;
++}
++
+ ///
+ 
+ export class TorrentRendererFull {
+@@ -86,36 +141,36 @@
        const webseed_count = t.getWebseedsSendingToUs();
  
        if (webseed_count && peer_count) {
@@ -2109,7 +2188,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
          '–',
          TorrentRendererHelper.formatDL(t),
          TorrentRendererHelper.formatUL(t),
-@@ -124,20 +124,20 @@
+@@ -124,20 +179,20 @@
  
      if (t.isSeeding()) {
        return [
@@ -2136,7 +2215,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
        ].join('');
      }
  
-@@ -146,15 +146,14 @@
+@@ -146,15 +201,14 @@
  
    static getProgressDetails(controller, t) {
      if (t.needsMetaData()) {
@@ -2157,7 +2236,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
        ].join('');
      }
  
-@@ -165,24 +164,24 @@
+@@ -165,24 +219,24 @@
  
      if (is_done) {
        if (totalSize === sizeWhenDone) {
@@ -2189,7 +2268,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
          Formatter.ratioString(t.getUploadRatio()),
          ')'
        );
-@@ -190,22 +189,22 @@
+@@ -190,22 +244,22 @@
        // not done yet
        c.push(
          Formatter.size(sizeWhenDone - t.getLeftUntilDone()),
@@ -2217,7 +2296,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
        }
      }
  
-@@ -241,7 +240,7 @@
+@@ -241,7 +295,7 @@
  
      // pause/resume button
      e = root._toggle_running_button;
@@ -2226,7 +2305,23 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
      e.dataset.action = is_stopped ? 'resume' : 'pause';
    }
  
-@@ -311,7 +310,7 @@
+@@ -257,6 +311,7 @@
+       .split('/', 1)
+       .pop();
+     icon.dataset.iconMultifile = torrent.getFileCount() > 1 ? 'true' : 'false';
++    const preview = createPreviewElement(icon);
+ 
+     const name = document.createElement('div');
+     name.className = 'torrent-name';
+@@ -287,6 +342,7 @@
+     root.append(details);
+ 
+     root._icon = icon;
++    root._preview = preview;
+     root._name_container = name;
+     root._labels_container = labels;
+     root._peer_details_container = peers;
+@@ -311,7 +367,7 @@
        const have_up = t.getUploadSpeed() > 0;
  
        if (!have_up && !have_dn) {
@@ -2235,7 +2330,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
        }
  
        const s = [`${TorrentRendererHelper.formatETA(t)} `];
-@@ -324,7 +323,7 @@
+@@ -324,7 +380,7 @@
        return s.join(' ');
      }
      if (t.isSeeding()) {
@@ -2244,6 +2339,34 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/torrent-row.js transmission-4.0.
          t.getUploadRatio()
        )}, ${TorrentRendererHelper.formatUL(t)}`;
      }
+@@ -365,6 +421,7 @@
+       .split('/', 1)
+       .pop();
+     icon.dataset.iconMultifile = torrent.getFileCount() > 1 ? 'true' : 'false';
++    const preview = createPreviewElement(icon);
+ 
+     const details = document.createElement('div');
+     details.className = 'torrent-peer-details compact';
+@@ -386,6 +443,8 @@
+     root._details_container = details;
+     root._labels_container = labels;
+     root._name_container = name;
++    root._icon = icon;
++    root._preview = preview;
+     return root;
+   }
+ }
+@@ -410,7 +469,9 @@
+   render(controller) {
+     const tor = this.getTorrent();
+     if (tor) {
+-      this._view.render(controller, tor, this.getElement());
++      const element = this.getElement();
++      this._view.render(controller, tor, element);
++      TorrentRendererHelper.renderPreview(tor, element);
+     }
+   }
+ 
 diff -ruN trans-orig/transmission-4.0.6/web/src/transmission.js transmission-4.0.6/web/src/transmission.js
 --- a/web/src/transmission.js	2024-05-29 03:23:51.000000000 +0200
 +++ b/web/src/transmission.js	2027-01-02 15:01:36.014543646 +0100
@@ -2279,9 +2402,61 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/utils.js transmission-4.0.6/web/
    buttons.append(dismiss);
  
    const confirm = document.createElement('button');
+diff -ruN trans-orig/transmission-4.0.6/web/assets/css/transmission-app.scss transmission-4.0.6/web/assets/css/transmission-app.scss
 --- a/web/assets/css/transmission-app.scss	2024-05-29 03:23:51.000000000 +0200
-+++ b/web/assets/css/transmission-app.scss	2027-01-02 15:00:44.074386760 +0100
-@@ -1349,7 +1349,9 @@
++++ b/web/assets/css/transmission-app.scss	2027-01-02 21:05:58.074081414 +0100
+@@ -399,6 +399,27 @@
+       background-color: var(--color-fg-primary);
+       background-position: center, top left;
+ 
++      .torrent-preview {
++        display: none;
++        width: 100%;
++        height: 100%;
++        object-fit: cover;
++        object-position: center;
++        border-radius: inherit;
++      }
++
++      &.has-preview {
++        background-color: transparent;
++        -webkit-mask-image: none;
++        mask-image: none;
++        overflow: hidden;
++        border-radius: 4px;
++
++        .torrent-preview {
++          display: block;
++        }
++      }
++
+       &[data-icon-mime-type='audio'] {
+         @include mime-icon($audio-image);
+       }
+@@ -487,6 +508,11 @@
+         mask-size: $icon-size, $icon-size-num * 0.5px;
+         width: $icon-size;
+ 
++        &.has-preview {
++          height: $icon-size + 4px;
++          border-radius: 2px;
++        }
++
+         &[data-icon-multifile='true'] {
+           @include mime-icon($folder-image);
+         }
+@@ -516,6 +542,10 @@
+         grid-area: icon;
+         height: $icon-size;
+         width: $icon-size;
++
++        &.has-preview {
++          height: $icon-size + 8px;
++        }
+       }
+ 
+       .torrent-name {
+@@ -1349,7 +1379,9 @@
    #speed-options {
      display: flex;
      flex-direction: column;
@@ -2291,7 +2466,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/utils.js transmission-4.0.6/web/
      > .speed-up,
      > .speed-down {
        align-items: center;
-@@ -1358,20 +1360,40 @@
+@@ -1358,20 +1390,40 @@
        padding: 4px 0;
  
        > label {
@@ -2336,6 +2511,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/utils.js transmission-4.0.6/web/
      }
  
      #alt-speed-check {
+diff -ruN trans-orig/transmission-4.0.6/web/public_html/index.html transmission-4.0.6/web/public_html/index.html
 --- a/web/public_html/index.html	2024-05-29 03:23:51.000000000 +0200
 +++ b/web/public_html/index.html	2027-01-02 15:01:36.010062240 +0100
 @@ -1,5 +1,5 @@
@@ -2443,6 +2619,7 @@ diff -ruN trans-orig/transmission-4.0.6/web/src/utils.js transmission-4.0.6/web/
        ></iframe>
      </div>
    </body>
+diff -ruN trans-orig/transmission-4.0.6/web/webpack.config.js transmission-4.0.6/web/webpack.config.js
 --- a/web/webpack.config.js	2024-05-29 03:23:51.000000000 +0200
 +++ b/web/webpack.config.js	2027-01-02 15:02:12.786319025 +0100
 @@ -18,7 +18,7 @@

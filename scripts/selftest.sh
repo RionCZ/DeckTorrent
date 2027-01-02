@@ -36,8 +36,10 @@ fi
 WEBUI=/home/deck/.local/opt/transmission/share/transmission/public_html
 if [ -f "$WEBUI/index.html" ] && grep -q 'lang="cs"' "$WEBUI/index.html" \
     && grep -q 'speed-down-input' "$WEBUI/transmission-app.js" \
-    && grep -q 'alt-speed-down-input' "$WEBUI/transmission-app.js"; then
-    ok "české webové rozhraní s vlastními limity a pomalým profilem je nainstalované"
+    && grep -q 'alt-speed-down-input' "$WEBUI/transmission-app.js" \
+    && grep -q 'cdn.sktorrent.eu/obrazky/' "$WEBUI/transmission-app.js" \
+    && grep -q 'torrent-preview' "$WEBUI/transmission-app.css"; then
+    ok "české webové rozhraní s vlastními limity, pomalým profilem a náhledy SkTorrentu je nainstalované"
 else
     warn "české webové rozhraní chybí nebo je staré – spusťte znovu install.sh"
 fi

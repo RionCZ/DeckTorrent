@@ -209,7 +209,7 @@ if [ -d "$WEBUI_SRC" ]; then
     mkdir -p "$PFX/share/transmission"
     rm -rf "$WEBUI_DST"
     cp -r "$WEBUI_SRC" "$WEBUI_DST"
-    ok "české webové rozhraní nainstalováno (vlastní limity rychlosti a pomalý profil)"
+    ok "české webové rozhraní nainstalováno (vlastní limity rychlosti, pomalý profil a náhledy SkTorrentu)"
 else
     warn "chybí $WEBUI_SRC – webové rozhraní zůstane v původním anglickém stavu"
 fi

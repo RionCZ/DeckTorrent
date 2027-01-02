@@ -13,6 +13,9 @@ do `~/.local/opt/transmission/share/transmission/public_html`.
   našeptávač zachovává původní předvolby);
 - přímo v téže nabídce je **Pomalý profil** (alternativní/želví limity):
   přepínač `alt-speed-enabled` a editovatelné limity stahování i odesílání;
+- u torrentů ze SkTorrentu (tracker `sktorrent.eu`) se v seznamu místo obecné
+  ikony zobrazí miniatura plakátu z `cdn.sktorrent.eu/obrazky/<hash>.jpg`;
+  dokud se obrázek nenačte nebo když není dostupný, zůstane původní ikona;
 - opraveno tlačítko „Použít“ v dialogu přesunu torrentu (upstream měl překlep
   `confirm.textContent` místo `elements.confirm.textContent`).
 

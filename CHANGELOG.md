@@ -26,6 +26,12 @@ Verze: [SemVer](https://semver.org/lang/cs/)
   profilu** (alternativní/želví) včetně jeho přepínače. Stejné limity jsou
   dostupné i v **Předvolby → Rychlost**. Opraveno tlačítko „Použít“ v dialogu
   přesunu torrentu.
+- Miniatura plakátu v seznamu torrentů českého webového rozhraní: u filmů a
+  seriálů ze SkTorrentu (podle trackeru `sktorrent.eu`) nahradí obecnou ikonu
+  náhled z `cdn.sktorrent.eu/obrazky/<hash>.jpg` (klíčem je info-hash torrentu,
+  stejný jako ID na SkTorrentu). Při nedostupném obrázku nebo u ostatních
+  torrentů zůstane původní ikona podle typu souboru; funguje i v kompaktním
+  seznamu.
 - Barevné varování na kartě torrentu, který seeduje více než 24 hodin skutečného
   času bez toho, aby z něj někdo stahoval. Počítá se jen doba aktivního seedování
   (status 6) bez uploadu; vypnutí/spánek, pauza ani stahování z torrentu se do
